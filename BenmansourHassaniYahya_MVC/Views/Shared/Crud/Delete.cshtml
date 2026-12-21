@@ -1,0 +1,22 @@
+@model CrudFormViewModel
+@{
+    ViewData["Title"] = $"Supprimer - {Model.Title}";
+    var id = Model.Fields.FirstOrDefault(field => field.Name == "Id")?.Value;
+}
+
+<h1>Supprimer - @Model.Title</h1>
+<div class="alert alert-warning">Confirmer la suppression de cet élément ? Cette action est irréversible.</div>
+@Html.ValidationSummary(false, "", new { @class = "text-danger" })
+<dl class="row">
+    @foreach (var field in Model.Fields)
+    {
+        <dt class="col-sm-3">@field.Label</dt>
+        <dd class="col-sm-9">@field.DisplayValue</dd>
+    }
+</dl>
+<form asp-controller="@Model.ControllerName" asp-action="Delete" asp-route-id="@id" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@id" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-controller="@Model.ControllerName" asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

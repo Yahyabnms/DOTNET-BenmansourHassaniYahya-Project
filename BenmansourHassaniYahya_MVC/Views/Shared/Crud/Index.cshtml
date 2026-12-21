@@ -1,0 +1,48 @@
+@model CrudIndexViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>@Model.Title</h1>
+    <a asp-controller="@Model.ControllerName" asp-action="Create" class="btn btn-primary">Créer</a>
+</div>
+
+@if (Model.Records.Count == 0)
+{
+    <p>Aucun élément à afficher.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    @foreach (var field in Model.Records[0].Fields)
+                    {
+                        <th>@field.Label</th>
+                    }
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var record in Model.Records)
+                {
+                    <tr>
+                        <td>@record.Id</td>
+                        @foreach (var field in record.Fields)
+                        {
+                            <td>@field.DisplayValue</td>
+                        }
+                        <td class="text-nowrap">
+                            <a asp-controller="@Model.ControllerName" asp-action="Details" asp-route-id="@record.Id">Détails</a> |
+                            <a asp-controller="@Model.ControllerName" asp-action="Edit" asp-route-id="@record.Id">Modifier</a> |
+                            <a asp-controller="@Model.ControllerName" asp-action="Delete" asp-route-id="@record.Id">Supprimer</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

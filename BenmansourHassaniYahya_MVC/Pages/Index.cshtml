@@ -4,7 +4,20 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center mb-4">
+    <h1 class="display-4">Gestion de la pharmacie</h1>
+    <p>Choisissez une rubrique pour consulter et gérer les données.</p>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="col"><a class="btn btn-outline-primary w-100" asp-controller="Categories" asp-action="Index">Catégories</a></div>
+    <div class="col"><a class="btn btn-outline-primary w-100" asp-controller="Medicaments" asp-action="Index">Médicaments</a></div>
+    <div class="col"><a class="btn btn-outline-primary w-100" asp-controller="Fournisseurs" asp-action="Index">Fournisseurs</a></div>
+    <div class="col"><a class="btn btn-outline-primary w-100" asp-controller="Lots" asp-action="Index">Lots</a></div>
+    <div class="col"><a class="btn btn-outline-primary w-100" asp-controller="Approvisionnements" asp-action="Index">Approvisionnements</a></div>
+    <div class="col"><a class="btn btn-outline-primary w-100" asp-controller="Ventes" asp-action="Index">Ventes</a></div>
+    <div class="col"><a class="btn btn-outline-primary w-100" asp-controller="DetailsVente" asp-action="Index">Détails des ventes</a></div>
+    <div class="col"><a class="btn btn-outline-primary w-100" asp-controller="MouvementsStock" asp-action="Index">Mouvements de stock</a></div>
+    <div class="col"><a class="btn btn-outline-primary w-100" asp-controller="Utilisateurs" asp-action="Index">Utilisateurs</a></div>
+    <div class="col"><a class="btn btn-outline-primary w-100" asp-controller="ParametresSysteme" asp-action="Index">Paramètres système</a></div>
 </div>

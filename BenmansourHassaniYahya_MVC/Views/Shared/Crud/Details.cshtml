@@ -1,0 +1,16 @@
+@model CrudFormViewModel
+@{
+    ViewData["Title"] = $"Détails - {Model.Title}";
+}
+
+<h1>Détails - @Model.Title</h1>
+<hr />
+<dl class="row">
+    @foreach (var field in Model.Fields)
+    {
+        <dt class="col-sm-3">@field.Label</dt>
+        <dd class="col-sm-9">@field.DisplayValue</dd>
+    }
+</dl>
+<a asp-controller="@Model.ControllerName" asp-action="Edit" asp-route-id="@Model.Fields.FirstOrDefault(field => field.Name == "Id")?.Value" class="btn btn-primary">Modifier</a>
+<a asp-controller="@Model.ControllerName" asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
