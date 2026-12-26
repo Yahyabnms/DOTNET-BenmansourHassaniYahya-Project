@@ -1,235 +1,129 @@
-# Système de Gestion de Pharmacie - PharmaMgt
+# Pharma Manager
 
-## 📋 Vue d'ensemble
+Application web de gestion de pharmacie construite avec ASP.NET Core MVC, Entity Framework Core et SQL Server. Elle regroupe le catalogue des médicaments, le point de vente, le suivi des stocks, les fournisseurs, les utilisateurs, les rapports et les paramètres de la pharmacie.
 
-**PharmaMgt** est une application web de gestion de pharmacie complète, développée avec **ASP.NET Core MVC** et **SQL Server**. Elle offre une interface professionnelle et intuitive pour gérer les ventes, les stocks, les médicaments et les approvisionnements.
+## Fonctionnalités
 
-## ✨ Caractéristiques principales
+### Tableau de bord
+- Indicateurs des médicaments, ventes du jour et alertes de stock.
+- Ventes récentes et accès rapide aux principales sections.
 
-### 1. 📊 Tableau de bord
-- **Statistiques en temps réel**:
-  - Nombre de médicaments en stock
-  - Ventes du jour
-  - Produits en rupture de stock
-  - Produits bientôt expirés (30 jours)
-- **Alertes visuelles** pour les stocks critiques
-- **Ventes récentes** avec détails utilisateur
-- **Actions rapides** pour accéder aux tâches courantes
+### Médicaments et catégories
+- Gestion du catalogue de médicaments et des catégories.
+- Références/code-barres, prix, fournisseurs associés, seuils d'alerte et lots.
+- Consultation des détails et des quantités disponibles.
 
-### 2. 💊 Gestion des médicaments
-- Ajouter/Modifier/Supprimer des médicaments
-- Gestion des catégories
-- Mise en place de seuils d'alerte
-- Prix de vente configurable
-- Interface CRUD intuitive avec recherche en temps réel
+### Ventes et factures
+- Point de vente avec recherche de médicaments, panier, quantités, remises et modes de paiement configurés.
+- Vérification du stock et prélèvement des lots selon leur date de péremption.
+- Historique, détail des ventes et facture imprimable.
 
-### 3. 🛒 Gestion des ventes
-- **Point de vente (POS)** avec:
-  - Recherche rapide de médicaments
-  - Panier dynamique
-  - Calcul automatique du total
-  - Gestion des remises
-  - Validation instantanée des stocks
-- Historique complet des ventes
-- Détails par vente
-- Export possible des reçus
+### Stocks et approvisionnements
+- État du stock, seuils configurables, ruptures et alertes de péremption.
+- Entrées et sorties avec historique des mouvements.
+- Lots avec dates, quantités et prix d'achat unitaire.
+- Réceptions pouvant être liées à un fournisseur et à une référence de document.
 
-### 4. 📦 Suivi des stocks
-- **Dashboard des stocks** avec:
-  - Vue d'ensemble de tous les produits
-  - Statut en couleur (Bon/Alerte/Critique/Rupture)
-  - Barres de progression visuelles
-  - Alertes filtrées par urgence
-- **Gestion des lots**:
-  - Numéro de lot
-  - Dates de réception et de péremption
-  - Quantités disponibles
-  - Suivi FIFO
-- **Mouvements de stock**:
-  - Entrées (approvisionnements)
-  - Sorties (ventes)
-  - Corrections
-  - Retours
+### Fournisseurs
+- Création, consultation, modification et suppression des fournisseurs.
+- Médicaments associés et historique des approvisionnements enregistrés.
 
-### 5. 📋 Gestion des approvisionnements
-- Création de bons de commande
-- Suivi des fournisseurs
-- Historique des approvisionnements
-- Réception de marchandises
+### Recherche et notifications
+- Recherche globale avec suggestions de médicaments, codes, catégories, fournisseurs, ventes et utilisateurs, selon les permissions du compte.
+- Notifications persistées par utilisateur pour stock faible, rupture et péremption proche.
+- Badge de notifications non lues, lecture individuelle ou globale et actualisation périodique sans rechargement.
 
-## 🎨 Design et UX
+### Rapports
+- Vue générale, ventes, stocks, bénéfices et approvisionnements par fournisseur.
+- Filtres de dates et regroupements par jour, semaine, mois ou année.
+- Graphiques, tableaux avec recherche/pagination, export Excel et impression.
+- L'impression du navigateur permet également d'enregistrer un rapport en PDF.
+- Les coûts s'appuient sur le prix d'achat conservé par lot. Pour les lots antérieurs à ce suivi, les rapports estiment le coût avec le prix d'achat actuel du médicament.
 
-### Interface
-- **Thème professionnel**: Bleu foncé (#003d99) et blanc
-- **Menu latéral fixe** pour une navigation fluide
-- **Responsive design** pour PC, tablette et mobile
-- **Bootstrap 5** pour une compatibilité maximale
-- **Font Awesome** pour les icônes
-- **Tables modernes** avec sortie et recherche en temps réel
+### Paramètres et comptes
+- Paramètres de la pharmacie, des stocks, des ventes, de l'apparence et de la sécurité.
+- Gestion des comptes, rôles, activation/désactivation et historique des connexions.
+- Fonctions de sauvegarde/restauration SQL Server réservées à l'administration.
 
-### Notifications
-- Alertes de stock avec codes urgence
-- Badges de statut colorés
-- Messages de validation
-- Notifications d'erreur claires
+## Rôles et autorisations
 
-## 🛠️ Technologies utilisées
+L'application utilise une authentification par cookie et des politiques d'autorisation ASP.NET Core. Les mots de passe sont hachés avec `IPasswordHasher<Utilisateur>`.
 
-| Composant | Technologie |
-|-----------|------------|
-| **Framework** | ASP.NET Core 10.0 |
-| **Langage** | C# |
-| **Base de données** | SQL Server |
-| **ORM** | Entity Framework Core 10.0 |
-| **Frontend** | HTML5, CSS3, Bootstrap 5 |
-| **JavaScript** | Vanilla JS, jQuery (optionnel) |
-| **Icônes** | Font Awesome 6.5.1 |
+| Rôle | Accès principal |
+| --- | --- |
+| Admin | Accès complet, gestion des comptes et paramètres, rapports |
+| Pharmacien | Catalogue et catégories, ventes, gestion des stocks et fournisseurs, rapports |
+| Employe | Tableau de bord, consultation des médicaments et stocks, ventes |
 
-## 🚀 Installation et Configuration
+Les restrictions sont appliquées côté serveur; masquer un lien dans l'interface ne remplace pas l'autorisation des actions.
 
-### Prérequis
-- .NET 10.0 SDK ou supérieur
-- SQL Server 2019 ou supérieur
-- Visual Studio 2026 (recommandé)
+## Technologies
 
-### Étapes d'installation
+- .NET 10 / ASP.NET Core MVC
+- C# avec nullable reference types
+- Entity Framework Core 10 et SQL Server
+- Bootstrap 5, JavaScript et Font Awesome
+- Chart.js pour les graphiques des rapports
 
-1. **Cloner le repository**
-```bash
-git clone <repository-url>
-cd DOTNET-BenmansourHassaniYahya-Project
-cd BenmansourHassaniYahya_MVC
+## Prérequis
+
+- .NET 10 SDK
+- SQL Server 2019 ou plus récent (ou une instance SQL Server compatible)
+- `dotnet-ef` 10 si l'outil de commandes EF Core n'est pas déjà installé :
+
+```powershell
+dotnet tool install --global dotnet-ef --version 10.0.0
 ```
 
-2. **Restaurer les dépendances**
-```bash
+## Installation et lancement
+
+Depuis la racine du dépôt :
+
+```powershell
+cd .\BenmansourHassaniYahya_MVC
 dotnet restore
 ```
 
-3. **Mettre à jour la base de données**
-```bash
-dotnet ef database update
+Configurez la chaîne de connexion `ConnectionStrings:DefaultConnection` et, pour créer le premier compte administrateur, `BootstrapAdmin:Email` et `BootstrapAdmin:Password`. Ne placez pas de mot de passe ou de chaîne de connexion réelle dans un fichier versionné. Par exemple, définissez-les dans l'environnement du terminal PowerShell :
+
+```powershell
+$env:ConnectionStrings__DefaultConnection = "Server=(localdb)\MSSQLLocalDB;Database=PharmaManager;Trusted_Connection=True;TrustServerCertificate=True"
+$env:BootstrapAdmin__Email = "admin@example.com"
+$env:BootstrapAdmin__Password = "<mot-de-passe-fort-de-12-caracteres-ou-plus>"
 ```
 
-4. **Lancer l'application**
-```bash
+Adaptez la chaîne de connexion à votre instance SQL Server. Le mot de passe initial doit comporter au moins 12 caractères. Si les deux paramètres `BootstrapAdmin` sont absents, aucun compte initial n'est créé automatiquement.
+
+Créez/mettez à jour le schéma, puis lancez l'application :
+
+```powershell
+dotnet ef database update
 dotnet run
 ```
 
-L'application sera accessible à `https://localhost:5001`
+L'adresse de lancement dépend du profil configuré ou de l'URL affichée par `dotnet run`.
 
-## 📁 Structure du projet
+## Données de démonstration
 
-```
+En environnement `Development`, les seeders peuvent ajouter des données de catalogue, fournisseurs, lots et ventes destinées aux essais. Ils sont idempotents. Ils ne s'exécutent pas en production. Les statistiques des rapports lisent les données SQL Server de l'application; elles n'injectent pas de valeurs de démonstration dans les résultats.
+
+## Structure du projet
+
+```text
 BenmansourHassaniYahya_MVC/
-├── Controllers/              # Contrôleurs MVC
-│   ├── HomeController.cs               # Dashboard
-│   ├── MedicamentsController.cs         # Gestion médicaments
-│   ├── VentesController.cs              # Historique ventes
-│   ├── VentesPointOfSaleController.cs   # Point de vente
-│   ├── StockDashboardController.cs      # Suivi stocks
-│   └── ...
-├── Models/                   # Modèles de données
-│   ├── Medicament.cs
-│   ├── Vente.cs
-│   ├── DetailVente.cs
-│   ├── Lot.cs
-│   ├── MouvementStock.cs
-│   └── ...
-├── Views/                    # Vues Razor
-│   ├── Home/
-│   │   └── Dashboard.cshtml
-│   ├── Shared/
-│   │   ├── _Layout.cshtml       # Layout principal
-│   │   └── Crud/                # Vues CRUD réutilisables
-│   └── ...
-├── Services/                 # Services métier
-│   ├── DashboardService.cs      # Statistiques dashboard
-│   └── DataSeederService.cs     # Initialisation données
-├── Data/
-│   ├── ApplicationDbContext.cs   # DbContext
-│   └── Migrations/              # Migrations EF Core
-└── wwwroot/
-	└── css/
-		└── site.css             # Styles personnalisés
+├── Controllers/       # Actions MVC et autorisations
+├── Data/              # DbContext et seeders
+├── Formatting/        # Formatage des montants
+├── Migrations/        # Migrations Entity Framework Core
+├── Models/            # Entités métier
+├── Security/          # Rôles et politiques d'accès
+├── ViewModels/        # Modèles dédiés aux vues
+├── Views/             # Vues Razor
+└── wwwroot/           # CSS et JavaScript
 ```
 
-## 🔄 Flux principal
+## Notes
 
-### Workflow d'une vente
-1. **Accès** au point de vente via "Nouvelle vente"
-2. **Recherche** rapide d'un médicament
-3. **Sélection** et ajout au panier
-4. **Ajustement** des quantités et remises
-5. **Validation** et enregistrement
-6. **Mise à jour** automatique du stock
-
-### Workflow de stock
-1. **Réception** via approvisionnement
-2. **Création** de lot avec détails de péremption
-3. **Suivi** des mouvements (ENTREE, VENTE, CORRECTION, RETOUR)
-4. **Alertes** quand le stock passe sous le seuil
-5. **Mise à jour** du statut (BON, ALERTE, CRITIQUE, RUPTURE)
-
-## 📊 Modèle de données
-
-### Relations principales
-- **Medicament** ← → **Categorie** (1:N)
-- **Medicament** ← → **Lot** (1:N)
-- **Lot** ← → **MouvementStock** (1:N)
-- **Vente** ← → **DetailVente** (1:N)
-- **DetailVente** ← → **Lot** (N:1)
-- **Vente** ← → **Utilisateur** (N:1)
-- **Fournisseur** ← → **Approvisionnement** (1:N)
-- **Approvisionnement** ← → **Lot** (1:N)
-
-## 🎯 Fonctionnalités futures
-
-- [ ] Authentification et gestion des rôles
-- [ ] Rapports PDF/Excel
-- [ ] Graphiques d'analyse (Chart.js)
-- [ ] Code-barres/QR code
-- [ ] API REST pour mobile
-- [ ] Notifications par email
-- [ ] Clôture de caisse
-- [ ] Gestion de trésorerie
-
-## 🔐 Sécurité
-
-Recommandations de sécurité:
-- Implémenter l'authentification (Identity ou OAuth)
-- Hasher les mots de passe (bcrypt/PBKDF2)
-- Valider toutes les entrées utilisateur
-- Utiliser les migrations EF Core pour la gestion des schémas
-- Configurer HTTPS en production
-- Implémenter les autorisations par rôle
-
-## 📝 Données de test
-
-La base de données est initialisée avec:
-- **1 utilisateur** admin
-- **5 catégories** de médicaments
-- **2 fournisseurs**
-- **4 médicaments** de test avec stocks
-
-## 🤝 Contribution
-
-Pour toute amélioration, veuillez:
-1. Créer une branche feature
-2. Commiter vos modifications
-3. Pousser vers la branche
-4. Créer une Pull Request
-
-## 📄 Licence
-
-Ce projet est sous licence MIT. Voir le fichier LICENSE pour plus de détails.
-
-## 👨‍💻 Auteur
-
-Développé par Benmansour Hassani Yahya
-
----
-
-**Version**: 1.0.0  
-**Date**: Décembre 2026  
-**Status**: Production-ready
+- Les migrations font évoluer le schéma SQL Server; sauvegardez la base avant toute opération de déploiement.
+- Les rapports « Imprimer / PDF » utilisent la fonction d'impression du navigateur; ils ne produisent pas un fichier PDF côté serveur.
+- Les alertes de péremption utilisent le délai configuré dans les paramètres de stock (30 jours par défaut).
