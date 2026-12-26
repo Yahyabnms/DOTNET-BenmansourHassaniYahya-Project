@@ -1,0 +1,101 @@
+@model SettingsPageViewModel
+@{
+    ViewData["Title"] = "Paramètres";
+    var section = ViewData["Section"]?.ToString() ?? "pharmacy";
+}
+<div class="dashboard-heading settings-heading">
+    <div><p class="dashboard-eyebrow">Administration</p><h1>Paramètres</h1><p class="settings-intro">Configurez la pharmacie, les opérations et la sécurité depuis un seul espace.</p></div>
+</div>
+@if (TempData["SettingsSuccess"] is string success) { <div class="alert alert-success" role="status">@success</div> }
+@if (TempData["SettingsError"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+
+<div class="settings-layout">
+    <nav class="settings-tabs" aria-label="Sections des paramètres" role="tablist">
+        <a class="settings-tab @(section == "pharmacy" ? "active" : "")" href="#pharmacy" data-bs-toggle="tab" role="tab"><i class="fa-solid fa-house-medical"></i><span>Pharmacie</span></a>
+        <a class="settings-tab @(section == "users" ? "active" : "")" href="#users" data-bs-toggle="tab" role="tab"><i class="fa-solid fa-users"></i><span>Utilisateurs</span></a>
+        <a class="settings-tab @(section == "stock" ? "active" : "")" href="#stock" data-bs-toggle="tab" role="tab"><i class="fa-solid fa-boxes-stacked"></i><span>Stocks</span></a>
+        <a class="settings-tab @(section == "sales" ? "active" : "")" href="#sales" data-bs-toggle="tab" role="tab"><i class="fa-solid fa-cash-register"></i><span>Ventes</span></a>
+        <a class="settings-tab @(section == "appearance" ? "active" : "")" href="#appearance" data-bs-toggle="tab" role="tab"><i class="fa-solid fa-palette"></i><span>Personnalisation</span></a>
+        <a class="settings-tab @(section == "security" ? "active" : "")" href="#security" data-bs-toggle="tab" role="tab"><i class="fa-solid fa-shield-halved"></i><span>Sécurité</span></a>
+        <a class="settings-tab @(section == "backup" ? "active" : "")" href="#backup" data-bs-toggle="tab" role="tab"><i class="fa-solid fa-database"></i><span>Sauvegarde</span></a>
+    </nav>
+
+    <div class="tab-content settings-content">
+        <section class="tab-pane fade @(section == "pharmacy" ? "show active" : "")" id="pharmacy" role="tabpanel">
+            <div class="panel settings-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-house-medical"></i></span><div><h2>Informations de la pharmacie</h2><p>Coordonnées affichées dans votre espace.</p></div></div>
+                <form asp-action="SavePharmacy" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Pharmacy.LogoPath" />
+                    <div class="row g-3">
+                        <div class="col-12"><label asp-for="Pharmacy.Name" class="form-label">Nom de la pharmacie</label><input asp-for="Pharmacy.Name" class="form-control" required maxlength="150"><span asp-validation-for="Pharmacy.Name" class="text-danger"></span></div>
+                        <div class="col-12"><label asp-for="Pharmacy.Address" class="form-label">Adresse</label><textarea asp-for="Pharmacy.Address" class="form-control" rows="2" maxlength="500"></textarea></div>
+                        <div class="col-md-6"><label asp-for="Pharmacy.Phone" class="form-label">Téléphone</label><input asp-for="Pharmacy.Phone" class="form-control" type="tel" maxlength="50"><span asp-validation-for="Pharmacy.Phone" class="text-danger"></span></div>
+                        <div class="col-md-6"><label asp-for="Pharmacy.Email" class="form-label">Email</label><input asp-for="Pharmacy.Email" class="form-control" type="email" maxlength="255"><span asp-validation-for="Pharmacy.Email" class="text-danger"></span></div>
+                        <div class="col-12"><label asp-for="Pharmacy.LogoFile" class="form-label">Logo (PNG, JPG ou WebP, 2 Mo maximum)</label><input asp-for="Pharmacy.LogoFile" class="form-control" type="file" accept="image/png,image/jpeg,image/webp"><span asp-validation-for="Pharmacy.LogoFile" class="text-danger"></span>@if (!string.IsNullOrEmpty(Model.Pharmacy.LogoPath)) { <img src="@Model.Pharmacy.LogoPath" class="settings-logo-preview" alt="Logo actuel"> }</div>
+                    </div>
+                    <div class="settings-actions"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button><a class="btn btn-outline-secondary" asp-action="Index">Annuler</a></div>
+                </form>
+            </div>
+        </section>
+
+        <section class="tab-pane fade @(section == "users" ? "show active" : "")" id="users" role="tabpanel">
+            <div class="panel settings-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-user-plus"></i></span><div><h2>Créer un compte</h2><p>Attribuez un rôle et un mot de passe provisoire.</p></div></div>
+                <form asp-action="CreateUser" method="post">@Html.AntiForgeryToken()<div class="row g-3">
+                    <div class="col-md-6"><label for="userPrenom" class="form-label">Prénom</label><input id="userPrenom" name="Prenom" class="form-control" required maxlength="100"></div>
+                    <div class="col-md-6"><label for="userNom" class="form-label">Nom</label><input id="userNom" name="Nom" class="form-control" required maxlength="100"></div>
+                    <div class="col-md-6"><label for="userEmail" class="form-label">Email</label><input id="userEmail" name="Email" type="email" class="form-control" required maxlength="255"></div>
+                    <div class="col-md-6"><label for="userPassword" class="form-label">Mot de passe initial</label><input id="userPassword" name="Password" type="password" class="form-control" required minlength="8"></div>
+                    <div class="col-md-6"><label for="userRole" class="form-label">Rôle</label><select id="userRole" name="Role" class="form-select"><option value="Employe">Employé</option><option value="Pharmacien">Pharmacien</option><option value="Admin">Admin</option></select></div>
+                </div><div class="settings-actions"><button class="btn btn-primary" type="submit">Créer le compte</button><a class="btn btn-outline-secondary" asp-action="Index">Annuler</a></div></form>
+            </div>
+            <div class="panel settings-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-users-gear"></i></span><div><h2>Comptes utilisateurs</h2><p>@Model.Users.Count compte(s) enregistrés.</p></div></div>
+                <div class="table-responsive"><table class="table pharma-table align-middle"><thead><tr><th>Utilisateur</th><th>Email</th><th>Rôle</th><th>État</th><th class="text-end">Action</th></tr></thead><tbody>
+                @foreach (var user in Model.Users) { <tr><td><strong>@user.FullName</strong></td><td>@user.Email</td><td colspan="3"><form asp-action="UpdateUser" method="post" class="user-update-form">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@user.Id"><select name="role" class="form-select form-select-sm"><option value="Admin" selected="@(user.Role == "Admin")">Admin</option><option value="Pharmacien" selected="@(user.Role == "Pharmacien")">Pharmacien</option><option value="Employe" selected="@(user.Role == "Employe")">Employé</option></select><select name="active" class="form-select form-select-sm"><option value="true" selected="@user.Active">Actif</option><option value="false" selected="@(!user.Active)">Désactivé</option></select><button class="btn btn-sm btn-outline-primary" type="submit">Enregistrer</button></form></td></tr> }
+                @if (Model.Users.Count == 0) { <tr><td colspan="5" class="empty-row">Aucun compte disponible.</td></tr> }
+                </tbody></table></div>
+            </div>
+        </section>
+
+        <section class="tab-pane fade @(section == "stock" ? "show active" : "")" id="stock" role="tabpanel">
+            <div class="panel settings-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-boxes-stacked"></i></span><div><h2>Paramètres des stocks</h2><p>Définissez les seuils et le délai des alertes.</p></div></div>
+                <form asp-action="SaveStock" method="post">@Html.AntiForgeryToken()<div class="row g-3"><div class="col-md-6"><label asp-for="Stock.MinimumThreshold" class="form-label">Seuil minimum par défaut</label><input asp-for="Stock.MinimumThreshold" class="form-control" min="0" max="1000000"><span asp-validation-for="Stock.MinimumThreshold" class="text-danger"></span><div class="form-text">Les médicaments peuvent conserver leur seuil spécifique.</div></div><div class="col-md-6"><label asp-for="Stock.ExpiryAlertDays" class="form-label">Alerte de péremption (jours)</label><input asp-for="Stock.ExpiryAlertDays" class="form-control" min="1" max="365"><span asp-validation-for="Stock.ExpiryAlertDays" class="text-danger"></span></div><div class="col-12"><div class="form-check form-switch"><input asp-for="Stock.EnableOutOfStockAlerts" class="form-check-input"><label asp-for="Stock.EnableOutOfStockAlerts" class="form-check-label">Afficher les alertes de rupture de stock</label></div></div></div><div class="settings-actions"><button class="btn btn-primary" type="submit">Enregistrer</button><a class="btn btn-outline-secondary" asp-action="Index">Annuler</a></div></form>
+            </div>
+        </section>
+
+        <section class="tab-pane fade @(section == "sales" ? "show active" : "")" id="sales" role="tabpanel">
+            <div class="panel settings-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-cash-register"></i></span><div><h2>Paramètres des ventes</h2><p>Devise, moyens de paiement et numérotation des factures.</p></div></div>
+                <form asp-action="SaveSales" method="post">@Html.AntiForgeryToken()<div class="row g-3"><div class="col-md-6"><label asp-for="Sales.Currency" class="form-label">Devise</label><select asp-for="Sales.Currency" class="form-select"><option value="MAD">MAD — Dirham marocain (DH)</option></select></div><div class="col-12"><label asp-for="Sales.PaymentModes" class="form-label">Modes de paiement (séparés par des virgules)</label><input asp-for="Sales.PaymentModes" class="form-control" placeholder="Espèces,Carte bancaire,Chèque"><span asp-validation-for="Sales.PaymentModes" class="text-danger"></span></div><div class="col-md-6"><label asp-for="Sales.InvoicePrefix" class="form-label">Préfixe de facture</label><input asp-for="Sales.InvoicePrefix" class="form-control" maxlength="30"><span asp-validation-for="Sales.InvoicePrefix" class="text-danger"></span></div><div class="col-md-6"><label asp-for="Sales.InvoiceNumberLength" class="form-label">Chiffres du compteur</label><input asp-for="Sales.InvoiceNumberLength" class="form-control" type="number" min="1" max="10"><span asp-validation-for="Sales.InvoiceNumberLength" class="text-danger"></span></div></div><div class="settings-actions"><button class="btn btn-primary" type="submit">Enregistrer</button><a class="btn btn-outline-secondary" asp-action="Index">Annuler</a></div></form>
+            </div>
+        </section>
+
+        <section class="tab-pane fade @(section == "appearance" ? "show active" : "")" id="appearance" role="tabpanel">
+            <div class="panel settings-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-palette"></i></span><div><h2>Personnalisation</h2><p>Choisissez les couleurs principales et la densité de navigation.</p></div></div>
+                <form asp-action="SaveAppearance" method="post">@Html.AntiForgeryToken()<div class="row g-3"><div class="col-md-6"><label asp-for="Appearance.PrimaryColor" class="form-label">Couleur principale</label><div class="color-input"><input asp-for="Appearance.PrimaryColor" type="color" class="form-control form-control-color"><span asp-validation-for="Appearance.PrimaryColor" class="text-danger"></span></div></div><div class="col-md-6"><label asp-for="Appearance.AccentColor" class="form-label">Couleur d'accent</label><div class="color-input"><input asp-for="Appearance.AccentColor" type="color" class="form-control form-control-color"><span asp-validation-for="Appearance.AccentColor" class="text-danger"></span></div></div><div class="col-12"><div class="form-check form-switch"><input asp-for="Appearance.CompactSidebar" class="form-check-input"><label asp-for="Appearance.CompactSidebar" class="form-check-label">Barre latérale réduite par défaut</label></div></div><div class="col-12"><label class="form-label">Logo de l'application</label><div class="d-flex align-items-center gap-3">@if (!string.IsNullOrEmpty(Model.Pharmacy.LogoPath)) { <img src="@Model.Pharmacy.LogoPath" class="settings-logo-preview mt-0" alt="Logo actuel"> } else { <span class="settings-icon"><i class="fa-solid fa-house-medical"></i></span> }<span class="form-text">Le logo est partagé avec la pharmacie. <a asp-action="Index" asp-route-section="pharmacy">Modifier le logo</a></span></div></div></div><div class="settings-actions"><button class="btn btn-primary" type="submit">Enregistrer</button><a class="btn btn-outline-secondary" asp-action="Index">Annuler</a></div></form>
+            </div>
+        </section>
+
+        <section class="tab-pane fade @(section == "security" ? "show active" : "")" id="security" role="tabpanel">
+            <div class="panel settings-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-clock"></i></span><div><h2>Durée des sessions</h2><p>Appliquée aux nouvelles connexions après enregistrement.</p></div></div><form asp-action="SaveSecurity" method="post">@Html.AntiForgeryToken()<div class="col-md-6"><label asp-for="Security.SessionDurationHours" class="form-label">Expiration de session (heures)</label><input asp-for="Security.SessionDurationHours" class="form-control" min="1" max="24"><span asp-validation-for="Security.SessionDurationHours" class="text-danger"></span></div><div class="settings-actions"><button class="btn btn-primary" type="submit">Enregistrer</button><a class="btn btn-outline-secondary" asp-action="Index">Annuler</a></div></form></div>
+            <div class="panel settings-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-key"></i></span><div><h2>Modifier le mot de passe</h2><p>Confirmez votre mot de passe actuel avant de le remplacer.</p></div></div><form asp-action="ChangePassword" method="post">@Html.AntiForgeryToken()<div class="row g-3"><div class="col-md-4"><label asp-for="Security.CurrentPassword" class="form-label">Mot de passe actuel</label><input asp-for="Security.CurrentPassword" class="form-control" autocomplete="current-password"></div><div class="col-md-4"><label asp-for="Security.NewPassword" class="form-label">Nouveau mot de passe</label><input asp-for="Security.NewPassword" class="form-control" autocomplete="new-password"><span asp-validation-for="Security.NewPassword" class="text-danger"></span></div><div class="col-md-4"><label asp-for="Security.ConfirmPassword" class="form-label">Confirmer le mot de passe</label><input asp-for="Security.ConfirmPassword" class="form-control" autocomplete="new-password"><span asp-validation-for="Security.ConfirmPassword" class="text-danger"></span></div></div><div class="settings-actions"><button class="btn btn-primary" type="submit">Modifier le mot de passe</button><a class="btn btn-outline-secondary" asp-action="Index">Annuler</a></div></form></div>
+            <div class="panel settings-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-list-check"></i></span><div><h2>Historique des connexions</h2><p>100 tentatives les plus récentes.</p></div></div><div class="table-responsive"><table class="table pharma-table"><thead><tr><th>Date</th><th>Compte</th><th>Adresse IP</th><th>Résultat</th></tr></thead><tbody>@if(Model.LoginHistory.Count==0){<tr><td colspan="4" class="empty-row">Aucune connexion enregistrée.</td></tr>}else{@foreach(var entry in Model.LoginHistory){<tr><td>@entry.Date.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td>@entry.Email</td><td>@(entry.IpAddress??"—")</td><td><span class="badge @(entry.Succeeded?"text-bg-success":"text-bg-danger")">@(entry.Succeeded?"Réussie":"Échec")</span></td></tr>}}</tbody></table></div></div>
+        </section>
+
+        <section class="tab-pane fade @(section == "backup" ? "show active" : "")" id="backup" role="tabpanel">
+            <div class="panel settings-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-download"></i></span><div><h2>Sauvegarde SQL Server</h2><p>Créez un fichier de sauvegarde cohérent de la base configurée.</p></div></div><div class="settings-warning"><i class="fa-solid fa-circle-info"></i><span>Le service SQL Server doit pouvoir écrire dans le dossier App_Data/DatabaseBackups de l'application.</span></div><form asp-action="Backup" method="post">@Html.AntiForgeryToken()<div class="settings-actions"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-download"></i> Créer et télécharger une sauvegarde</button><a class="btn btn-outline-secondary" asp-action="Index">Annuler</a></div></form></div>
+            <div class="panel settings-panel danger-panel"><div class="settings-panel-heading"><span class="settings-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><h2>Restaurer une sauvegarde</h2><p>Cette opération remplace les données actuelles de la base et ne peut pas être annulée.</p></div></div><div class="settings-warning danger-warning"><i class="fa-solid fa-triangle-exclamation"></i><span>La restauration nécessite un fichier .bak valide et des privilèges SQL Server. Téléchargez une sauvegarde de l'état actuel avant de continuer.</span></div><form asp-action="Restore" method="post" enctype="multipart/form-data">@Html.AntiForgeryToken()<div class="mb-3"><label for="backupFile" class="form-label">Fichier de sauvegarde (.bak)</label><input id="backupFile" name="backupFile" type="file" class="form-control" accept=".bak" required></div><div class="mb-3"><label for="restoreConfirmation" class="form-label">Tapez RESTAURER pour confirmer le remplacement intégral de la base</label><input id="restoreConfirmation" name="confirmation" class="form-control" required autocomplete="off"></div><div class="settings-actions"><button class="btn btn-danger" type="submit"><i class="fa-solid fa-rotate-left"></i> Restaurer la base</button><a class="btn btn-outline-secondary" asp-action="Index">Annuler</a></div></form></div>
+        </section>
+    </div>
+</div>
+@section Scripts {
+<script>
+    document.querySelectorAll('.settings-tabs [data-bs-toggle="tab"]').forEach(tab => {
+        tab.addEventListener('shown.bs.tab', event => {
+            const section = event.target.getAttribute('href').substring(1);
+            history.replaceState(null, '', `?section=${encodeURIComponent(section)}#${section}`);
+        });
+    });
+    document.querySelector('#backup form[enctype="multipart/form-data"]')?.addEventListener('submit', event => {
+        if (!window.confirm('La restauration remplacera les données de la base actuelle. Continuer ?')) event.preventDefault();
+    });
+</script>
+}

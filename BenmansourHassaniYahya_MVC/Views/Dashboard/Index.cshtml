@@ -1,0 +1,120 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+<div class="dashboard-heading">
+    <div>
+        <p class="dashboard-eyebrow">Vue d'ensemble</p>
+        <h1>Tableau de bord</h1>
+    </div>
+    <button class="btn btn-primary pharma-action" type="button"><i class="fa-solid fa-plus"></i> Nouvelle vente</button>
+</div>
+
+<section class="stats-grid" aria-label="Statistiques principales">
+    <article class="stat-card stat-blue">
+        <div class="stat-icon"><i class="fa-solid fa-pills"></i></div>
+        <div><span>Médicaments</span><strong>@Model.TotalMedicaments</strong></div>
+    </article>
+    @if (Model.CanViewReports)
+    {
+        <article class="stat-card stat-cyan">
+            <div class="stat-icon"><i class="fa-solid fa-tags"></i></div>
+            <div><span>Catégories</span><strong>@Model.TotalCategories</strong></div>
+        </article>
+        <article class="stat-card stat-indigo">
+            <div class="stat-icon"><i class="fa-solid fa-truck-field"></i></div>
+            <div><span>Fournisseurs</span><strong>@Model.TotalFournisseurs</strong></div>
+        </article>
+        <article class="stat-card stat-green">
+            <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div><span>Ventes du jour</span><strong>@Model.VentesDuJour</strong></div>
+        </article>
+    }
+</section>
+
+<section class="content-grid">
+    @if (Model.CanViewReports)
+    {
+        <article class="panel sales-panel">
+            <div class="panel-header">
+                <div><p>7 derniers jours</p><h2>Évolution des ventes</h2></div>
+                <strong class="panel-total">@Model.ChiffreAffaires.ToMad()</strong>
+            </div>
+            @{
+                var maxSale = Model.VentesGraphique.Max(v => v.Total);
+                maxSale = maxSale > 0 ? maxSale : 1;
+            }
+            <div class="sales-chart" aria-label="Graphique des ventes sur sept jours">
+                @foreach (var point in Model.VentesGraphique)
+                {
+                    var height = (int)Math.Max(4, Math.Round(point.Total / maxSale * 100));
+                    <div class="chart-column">
+                        <div class="chart-bar" style="height:@height%" title="@point.Date : @point.Total.ToMad()"></div>
+                        <span>@point.Date</span>
+                    </div>
+                }
+            </div>
+        </article>
+
+        <article class="panel alert-panel">
+            <div class="panel-header"><div><p>À surveiller</p><h2>Alertes</h2></div></div>
+            @if (Model.ShowOutOfStockAlerts)
+            {
+                <div class="alert-row alert-danger">
+                    <span class="alert-icon"><i class="fa-solid fa-box-open"></i></span>
+                    <div><strong>@Model.MedicamentsEnRupture</strong><span>rupture de stock</span></div>
+                </div>
+            }
+            <div class="alert-row alert-warning">
+                <span class="alert-icon"><i class="fa-solid fa-calendar-xmark"></i></span>
+                <div><strong>@Model.MedicamentsExpirationProche</strong><span>expiration sous @Model.ExpiryAlertDays jours</span></div>
+            </div>
+        </article>
+
+        <article class="panel recent-panel">
+            <div class="panel-header">
+                <div><p>Historique</p><h2>Dernières ventes</h2></div>
+            </div>
+            <div class="table-responsive">
+                <table class="table pharma-table">
+                    <thead><tr><th>Numéro</th><th>Date</th><th class="text-end">Montant</th></tr></thead>
+                    <tbody>
+                        @if (Model.DernieresVentes.Count == 0)
+                        {
+                            <tr><td colspan="3" class="empty-row">Aucune vente enregistrée.</td></tr>
+                        }
+                        else
+                        {
+                            @foreach (var vente in Model.DernieresVentes)
+                            {
+                                <tr>
+                                    <td><strong>@vente.NumeroVente</strong></td>
+                                    <td>@vente.DateVente.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="text-end">@vente.Total.ToMad()</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    }
+    else
+    {
+        <article class="panel alert-panel">
+            <div class="panel-header"><div><p>À surveiller</p><h2>Stocks</h2></div></div>
+            @if (Model.ShowOutOfStockAlerts)
+            {
+                <div class="alert-row alert-danger">
+                    <span class="alert-icon"><i class="fa-solid fa-box-open"></i></span>
+                    <div><strong>@Model.MedicamentsEnRupture</strong><span>médicaments en rupture</span></div>
+                </div>
+            }
+            <div class="alert-row alert-warning">
+                <span class="alert-icon"><i class="fa-solid fa-calendar-xmark"></i></span>
+                <div><strong>@Model.MedicamentsExpirationProche</strong><span>expiration sous @Model.ExpiryAlertDays jours</span></div>
+            </div>
+        </article>
+    }
+</section>

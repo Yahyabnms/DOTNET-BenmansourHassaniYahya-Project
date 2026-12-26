@@ -75,6 +75,27 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Approvisionnements",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    FournisseurId = table.Column<int>(type: "int", nullable: false),
+                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ReferenceDocument = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Approvisionnements", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Approvisionnements_Fournisseurs_FournisseurId",
+                        column: x => x.FournisseurId,
+                        principalTable: "Fournisseurs",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Medicaments",
                 columns: table => new
                 {
@@ -95,27 +116,6 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                         name: "FK_Medicaments_Categories_CategorieId",
                         column: x => x.CategorieId,
                         principalTable: "Categories",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Approvisionnements",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    FournisseurId = table.Column<int>(type: "int", nullable: false),
-                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ReferenceDocument = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Approvisionnements", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Approvisionnements_Fournisseurs_FournisseurId",
-                        column: x => x.FournisseurId,
-                        principalTable: "Fournisseurs",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
@@ -366,10 +366,10 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                 name: "Utilisateurs");
 
             migrationBuilder.DropTable(
-                name: "Fournisseurs");
+                name: "Categories");
 
             migrationBuilder.DropTable(
-                name: "Categories");
+                name: "Fournisseurs");
         }
     }
 }

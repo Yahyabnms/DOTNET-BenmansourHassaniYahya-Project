@@ -1,0 +1,50 @@
+@model IReadOnlyList<CategorieListItemViewModel>
+@{
+    ViewData["Title"] = "Catégories";
+}
+
+<div class="dashboard-heading">
+    <div><p class="dashboard-eyebrow">Catalogue</p><h1>Catégories</h1></div>
+    @if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Pharmacien))
+    {
+        <a class="btn btn-primary pharma-action" asp-action="Create"><i class="fa-solid fa-plus"></i> Ajouter</a>
+    }
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="status">@successMessage</div>
+}
+
+<div class="panel data-panel">
+    <div class="table-responsive">
+        <table class="table pharma-table align-middle">
+            <thead><tr><th>Libellé</th><th>Description</th><th class="text-end">Médicaments associés</th><th></th></tr></thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="4" class="empty-row">Aucune catégorie enregistrée.</td></tr>
+                }
+                else
+                {
+                    @foreach (var category in Model)
+                    {
+                        <tr>
+                            <td><strong>@category.Libelle</strong></td>
+                            <td>@(category.Description ?? "—")</td>
+                            <td class="text-end">@category.NombreMedicaments</td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@category.Id">Consulter</a>
+                                @if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Pharmacien))
+                                {
+                                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@category.Id">Modifier</a>
+                                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@category.Id">Supprimer</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

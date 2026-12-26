@@ -18,6 +18,10 @@ public class Medicament
 
     [Column(TypeName = "decimal(18,2)")]
     [Range(typeof(decimal), "0", "999999999")]
+    public decimal PrixAchat { get; set; }
+
+    [Column(TypeName = "decimal(18,2)")]
+    [Range(typeof(decimal), "0", "999999999")]
     public decimal PrixVente { get; set; }
 
     [Range(0, int.MaxValue)]
@@ -27,6 +31,9 @@ public class Medicament
 
     public int CategorieId { get; set; }
     public Categorie Categorie { get; set; } = null!;
+
+    public int? FournisseurId { get; set; }
+    public Fournisseur? Fournisseur { get; set; }
 
     public ICollection<Lot> Lots { get; set; } = new List<Lot>();
 }

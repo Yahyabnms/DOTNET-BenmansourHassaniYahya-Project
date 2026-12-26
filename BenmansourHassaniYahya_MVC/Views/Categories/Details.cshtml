@@ -1,0 +1,58 @@
+@model CategorieDetailsViewModel
+@{
+    ViewData["Title"] = "Détails de la catégorie";
+}
+
+<div class="dashboard-heading">
+    <div><p class="dashboard-eyebrow">Catalogue</p><h1>@Model.Libelle</h1></div>
+    @if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Pharmacien))
+    {
+        <a class="btn btn-primary pharma-action" asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+    }
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="status">@successMessage</div>
+}
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+
+<div class="panel form-panel">
+    <dl class="details-grid">
+        <dt>Description</dt><dd>@(Model.Description ?? "—")</dd>
+        <dt>Médicaments associés</dt><dd>@Model.Medicaments.Count</dd>
+    </dl>
+</div>
+
+<div class="panel data-panel">
+    <div class="panel-header"><div><p>Catalogue</p><h2>Médicaments associés</h2></div></div>
+    <div class="table-responsive">
+        <table class="table pharma-table align-middle">
+            <thead><tr><th>Nom</th><th>Code-barres</th><th>Fournisseur</th><th class="text-end">Stock disponible</th><th class="text-end">Prix de vente</th><th></th></tr></thead>
+            <tbody>
+                @if (Model.Medicaments.Count == 0)
+                {
+                    <tr><td colspan="6" class="empty-row">Aucun médicament dans cette catégorie.</td></tr>
+                }
+                else
+                {
+                    @foreach (var medicament in Model.Medicaments)
+                    {
+                        <tr>
+                            <td><strong>@medicament.Nom</strong></td>
+                            <td>@medicament.CodeBarres</td>
+                            <td>@(medicament.Fournisseur ?? "—")</td>
+                            <td class="text-end">@medicament.QuantiteDisponible</td>
+                            <td class="text-end">@medicament.PrixVente.ToMad()</td>
+                            <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-controller="Medicaments" asp-action="Details" asp-route-id="@medicament.Id">Consulter</a></td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<p class="mt-3"><a asp-action="Index">Retour aux catégories</a></p>

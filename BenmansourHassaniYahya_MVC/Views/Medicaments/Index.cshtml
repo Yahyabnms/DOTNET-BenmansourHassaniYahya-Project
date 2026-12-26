@@ -1,0 +1,73 @@
+@model IReadOnlyList<MedicamentListItemViewModel>
+@{
+    ViewData["Title"] = "Médicaments";
+}
+
+<div class="dashboard-heading">
+    <div>
+        <p class="dashboard-eyebrow">Catalogue</p>
+        <h1>Médicaments</h1>
+    </div>
+    @if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Pharmacien))
+    {
+        <a class="btn btn-primary pharma-action" asp-action="Create"><i class="fa-solid fa-plus"></i> Ajouter</a>
+    }
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="status">@successMessage</div>
+}
+
+<form asp-action="Index" method="get" class="panel filter-panel">
+    <label for="recherche" class="visually-hidden">Nom ou code-barres</label>
+    <input id="recherche" name="recherche" value="@ViewData["Recherche"]" class="form-control" placeholder="Rechercher par nom ou code-barres" />
+    <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Rechercher</button>
+</form>
+
+<div class="panel data-panel">
+    <div class="table-responsive">
+        <table class="table pharma-table align-middle">
+            <thead><tr><th>Médicament</th><th>Code-barres</th><th>Catégorie</th><th>Fournisseur</th><th>Stock</th><th>Expiration proche</th><th class="text-end">Prix de vente</th><th>État</th><th></th></tr></thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="9" class="empty-row">Aucun médicament trouvé.</td></tr>
+                }
+                else
+                {
+                    @foreach (var medicament in Model)
+                    {
+                        <tr>
+                            <td><strong>@medicament.Nom</strong></td>
+                            <td>@medicament.CodeBarres</td>
+                            <td>@medicament.Categorie</td>
+                            <td>@(medicament.Fournisseur ?? "—")</td>
+                            <td><span class="@(medicament.QuantiteDisponible <= medicament.SeuilAlerte ? "text-danger fw-semibold" : "")">@medicament.QuantiteDisponible</span></td>
+                            <td>@(medicament.DatePeremptionProche?.ToString("dd/MM/yyyy") ?? "—")</td>
+                            <td class="text-end">@medicament.PrixVente.ToMad()</td>
+                            <td>@(medicament.Actif ? "Actif" : "Archivé")</td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@medicament.Id">Détails</a>
+                                @if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Pharmacien))
+                                {
+                                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@medicament.Id">Modifier</a>
+                                    @if (medicament.Actif)
+                                    {
+                                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@medicament.Id">Supprimer</a>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Restore" asp-route-id="@medicament.Id" method="post" class="d-inline">
+                                            <button class="btn btn-sm btn-outline-success" type="submit">Réactiver</button>
+                                        </form>
+                                    }
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

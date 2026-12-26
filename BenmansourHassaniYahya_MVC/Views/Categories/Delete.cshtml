@@ -1,0 +1,17 @@
+@model CategorieListItemViewModel
+@{
+    ViewData["Title"] = "Supprimer une catégorie";
+}
+
+<div class="dashboard-heading"><div><p class="dashboard-eyebrow">Catalogue</p><h1>Supprimer une catégorie</h1></div></div>
+<div class="panel form-panel">
+    <p>Confirmez la suppression de la catégorie <strong>@Model.Libelle</strong>.</p>
+    @if (Model.NombreMedicaments > 0)
+    {
+        <div class="alert alert-warning">Cette catégorie contient @Model.NombreMedicaments médicament(s). Elle ne pourra pas être supprimée tant que ces médicaments y sont associés.</div>
+    }
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button class="btn btn-danger" type="submit" disabled="@(Model.NombreMedicaments > 0)">Confirmer la suppression</button>
+        <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Annuler</a>
+    </form>
+</div>

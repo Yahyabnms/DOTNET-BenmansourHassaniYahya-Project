@@ -20,6 +20,8 @@ public class ApplicationDbContext : DbContext
     public DbSet<MouvementStock> MouvementsStock => Set<MouvementStock>();
     public DbSet<Approvisionnement> Approvisionnements => Set<Approvisionnement>();
     public DbSet<ParametreSysteme> ParametresSysteme => Set<ParametreSysteme>();
+    public DbSet<HistoriqueConnexion> HistoriquesConnexion => Set<HistoriqueConnexion>();
+    public DbSet<NotificationUtilisateur> Notifications => Set<NotificationUtilisateur>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -42,6 +44,10 @@ public class ApplicationDbContext : DbContext
                 .WithMany(e => e.Medicaments)
                 .HasForeignKey(e => e.CategorieId)
                 .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(e => e.Fournisseur)
+                .WithMany(e => e.Medicaments)
+                .HasForeignKey(e => e.FournisseurId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<Fournisseur>(entity =>
@@ -51,6 +57,7 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<Lot>(entity =>
         {
+            entity.Property(e => e.PrixAchatUnitaire).HasPrecision(18, 2);
             entity.HasIndex(e => new { e.MedicamentId, e.NumeroLot }).IsUnique();
             entity.HasOne(e => e.Medicament)
                 .WithMany(e => e.Lots)
@@ -113,6 +120,22 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<ParametreSysteme>(entity =>
         {
             entity.HasIndex(e => e.Cle).IsUnique();
+        });
+
+        modelBuilder.Entity<HistoriqueConnexion>(entity =>
+        {
+            entity.HasIndex(e => e.Date);
+            entity.HasIndex(e => e.Email);
+        });
+
+        modelBuilder.Entity<NotificationUtilisateur>(entity =>
+        {
+            entity.HasIndex(item => new { item.UtilisateurId, item.Cle }).IsUnique();
+            entity.HasIndex(item => new { item.UtilisateurId, item.Active, item.Lue });
+            entity.HasOne<Utilisateur>()
+                .WithMany()
+                .HasForeignKey(item => item.UtilisateurId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

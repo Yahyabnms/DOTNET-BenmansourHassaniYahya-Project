@@ -1,0 +1,4 @@
+@model IReadOnlyList<MouvementStock>
+@{ ViewData["Title"] = "Historique des mouvements"; }
+<div class="dashboard-heading"><div><p class="dashboard-eyebrow">Stocks</p><h1>Historique des mouvements</h1></div><a class="btn btn-outline-primary" asp-action="Index">Vue générale</a></div>
+<div class="panel data-panel"><div class="table-responsive"><table class="table pharma-table align-middle"><thead><tr><th>Date</th><th>Médicament</th><th>Lot</th><th>Type</th><th>Motif</th><th class="text-end">Quantité</th><th>Utilisateur</th></tr></thead><tbody>@if(Model.Count==0){<tr><td colspan="7" class="empty-row">Aucun mouvement.</td></tr>}else{@foreach(var m in Model){<tr><td>@m.Date.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td>@m.Lot.Medicament.Nom</td><td>@m.Lot.NumeroLot</td><td>@m.Type</td><td>@(m.Motif??"—")</td><td class="text-end fw-semibold">@(m.Quantite>0?"+":"")@m.Quantite</td><td>@m.Utilisateur.Prenom @m.Utilisateur.Nom</td></tr>}}</tbody></table></div></div>

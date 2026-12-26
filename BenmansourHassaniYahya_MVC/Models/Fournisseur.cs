@@ -22,4 +22,5 @@ public class Fournisseur
     public string? Contact { get; set; }
 
     public ICollection<Approvisionnement> Approvisionnements { get; set; } = new List<Approvisionnement>();
+    public ICollection<Medicament> Medicaments { get; set; } = new List<Medicament>();
 }

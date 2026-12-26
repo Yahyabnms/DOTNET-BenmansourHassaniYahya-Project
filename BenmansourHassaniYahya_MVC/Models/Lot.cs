@@ -21,6 +21,9 @@ public class Lot
     [Range(0, int.MaxValue)]
     public int QuantiteDisponible { get; set; }
 
+    [Range(0, 10000000)]
+    public decimal PrixAchatUnitaire { get; set; }
+
     public int MedicamentId { get; set; }
     public Medicament Medicament { get; set; } = null!;
 

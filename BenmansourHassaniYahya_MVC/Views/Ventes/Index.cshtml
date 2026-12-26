@@ -1,0 +1,11 @@
+@model IReadOnlyList<BenmansourHassaniYahya_MVC.Models.Vente>
+@{
+    ViewData["Title"] = "Historique des ventes";
+}
+<div class="dashboard-heading"><div><p class="dashboard-eyebrow">Ventes</p><h1>Historique</h1></div><a class="btn btn-primary pharma-action" asp-action="Pos"><i class="fa-solid fa-cash-register"></i> Nouvelle vente</a></div>
+@if (TempData["SuccessMessage"] is string success) { <div class="alert alert-success">@success</div> }
+<div class="panel data-panel"><div class="table-responsive"><table class="table pharma-table align-middle"><thead><tr><th>Numéro</th><th>Date</th><th>Caissier</th><th>Paiement</th><th class="text-end">Total</th><th></th></tr></thead><tbody>
+@if (Model.Count == 0) { <tr><td colspan="6" class="empty-row">Aucune vente enregistrée.</td></tr> } else {
+foreach (var vente in Model) { <tr><td><strong>@vente.NumeroVente</strong></td><td>@vente.DateVente.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td>@vente.Utilisateur.Prenom @vente.Utilisateur.Nom</td><td>@vente.ModePaiement</td><td class="text-end">@vente.Total.ToMad()</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@vente.Id">Détails</a> <a class="btn btn-sm btn-outline-secondary" asp-action="Facture" asp-route-id="@vente.Id">Facture</a></td></tr> }
+}
+</tbody></table></div></div>

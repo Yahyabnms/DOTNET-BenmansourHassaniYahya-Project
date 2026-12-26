@@ -1,0 +1,72 @@
+@model MedicamentFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+<input asp-for="Id" type="hidden" />
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Nom" class="form-label"></label>
+        <input asp-for="Nom" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Nom" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="CodeBarres" class="form-label"></label>
+        <input asp-for="CodeBarres" class="form-control" autocomplete="off" />
+        <span asp-validation-for="CodeBarres" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="CategorieId" class="form-label"></label>
+        <select asp-for="CategorieId" asp-items="Model.Categories" class="form-select">
+            <option value="">Sélectionner une catégorie</option>
+        </select>
+        <span asp-validation-for="CategorieId" class="text-danger"></span>
+        @if (Model.Categories.Count == 0)
+        {
+            <span class="form-text">Créez d'abord une catégorie.</span>
+        }
+    </div>
+    <div class="col-md-6">
+        <label asp-for="FournisseurId" class="form-label"></label>
+        <select asp-for="FournisseurId" asp-items="Model.Fournisseurs" class="form-select">
+            <option value="">Aucun fournisseur</option>
+        </select>
+        <span asp-validation-for="FournisseurId" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="PrixAchat" class="form-label">Prix d'achat (MAD)</label>
+        <input asp-for="PrixAchat" class="form-control" type="number" min="0" step="0.01" />
+        <span asp-validation-for="PrixAchat" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="PrixVente" class="form-label">Prix de vente (MAD)</label>
+        <input asp-for="PrixVente" class="form-control" type="number" min="0" step="0.01" />
+        <span asp-validation-for="PrixVente" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="SeuilAlerte" class="form-label"></label>
+        <input asp-for="SeuilAlerte" class="form-control" type="number" min="0" step="1" />
+        <span asp-validation-for="SeuilAlerte" class="text-danger"></span>
+    </div>
+    @if (Model.Id == 0)
+    {
+        <div class="col-md-6">
+            <label asp-for="QuantiteInitiale" class="form-label"></label>
+            <input asp-for="QuantiteInitiale" class="form-control" type="number" min="0" step="1" />
+            <span asp-validation-for="QuantiteInitiale" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="DatePeremption" class="form-label"></label>
+            <input asp-for="DatePeremption" class="form-control" type="date" />
+            <span asp-validation-for="DatePeremption" class="text-danger"></span>
+        </div>
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-info mb-0">Stock actuel : @Model.QuantiteInitiale unité(s). Expiration la plus proche : @(Model.DatePeremption?.ToString("dd/MM/yyyy") ?? "aucune"). Le stock et les dates sont suivis par lot et ne sont pas modifiés depuis cette fiche.</div>
+        </div>
+    }
+</div>

@@ -1,0 +1,7 @@
+@model BenmansourHassaniYahya_MVC.Models.Vente
+@{
+    ViewData["Title"] = "Détails vente " + Model.NumeroVente;
+}
+<div class="dashboard-heading"><div><p class="dashboard-eyebrow">Vente</p><h1>@Model.NumeroVente</h1></div><div><a class="btn btn-outline-primary" asp-action="Index">Historique</a> <a class="btn btn-primary" asp-action="Facture" asp-route-id="@Model.Id"><i class="fa-solid fa-print"></i> Facture</a></div></div>
+<div class="panel form-panel"><dl class="details-grid"><dt>Date</dt><dd>@Model.DateVente.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd><dt>Caissier</dt><dd>@Model.Utilisateur.Prenom @Model.Utilisateur.Nom</dd><dt>Mode de paiement</dt><dd>@Model.ModePaiement</dd><dt>Sous-total</dt><dd>@Model.SousTotal.ToMad()</dd><dt>Remise</dt><dd>@Model.Remise.ToMad()</dd><dt>Total</dt><dd><strong>@Model.Total.ToMad()</strong></dd></dl></div>
+<div class="panel data-panel"><div class="table-responsive"><table class="table pharma-table"><thead><tr><th>Médicament</th><th>Lot</th><th class="text-end">Quantité</th><th class="text-end">Prix unitaire</th><th class="text-end">Sous-total</th></tr></thead><tbody>@foreach (var d in Model.DetailsVente) { <tr><td>@d.Lot.Medicament.Nom</td><td>@d.Lot.NumeroLot</td><td class="text-end">@d.Quantite</td><td class="text-end">@d.PrixUnitaire.ToMad()</td><td class="text-end">@d.SousTotal.ToMad()</td></tr> }</tbody></table></div></div>

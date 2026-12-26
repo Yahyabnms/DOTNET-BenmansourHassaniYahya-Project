@@ -1,0 +1,21 @@
+@model MedicamentListItemViewModel
+@{
+    ViewData["Title"] = "Supprimer un médicament";
+}
+
+<div class="dashboard-heading"><div><p class="dashboard-eyebrow">Catalogue</p><h1>Supprimer un médicament</h1></div></div>
+<div class="panel form-panel">
+    <p>Confirmez la suppression de <strong>@Model.Nom</strong> (code-barres : @Model.CodeBarres).</p>
+    @if (Model.QuantiteDisponible > 0)
+    {
+        <div class="alert alert-warning">Ce médicament contient encore @Model.QuantiteDisponible unité(s). Il sera archivé pour conserver l'historique des lots et des ventes.</div>
+    }
+    else
+    {
+        <div class="alert alert-info">Si des lots ou des ventes sont associés, le médicament sera archivé afin de préserver l'historique.</div>
+    }
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button class="btn btn-danger" type="submit">Confirmer</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Annuler</a>
+    </form>
+</div>

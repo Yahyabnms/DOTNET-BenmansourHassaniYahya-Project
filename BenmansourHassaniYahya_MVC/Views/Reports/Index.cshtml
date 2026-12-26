@@ -1,0 +1,127 @@
+@model ReportsPageViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Rapports";
+    var types = new[] { ("overview", "Vue générale", "fa-chart-pie"), ("sales", "Ventes", "fa-cash-register"), ("stock", "Stocks", "fa-boxes-stacked"), ("profit", "Bénéfices", "fa-chart-line"), ("suppliers", "Fournisseurs", "fa-truck-field") };
+    var groupingLabel = Model.GroupBy switch { "day" => "jour", "week" => "semaine", "month" => "mois", _ => "année" };
+}
+<div class="dashboard-heading reports-heading">
+    <div><p class="dashboard-eyebrow">Analyse de l'activité</p><h1>Rapports</h1><p class="reports-subtitle">Données issues des ventes, stocks et approvisionnements enregistrés.</p></div>
+    <div class="report-toolbar"><a class="btn btn-outline-primary" asp-action="ExportExcel" asp-route-type="@Model.Type" asp-route-groupBy="@Model.GroupBy" asp-route-startDate="@Model.StartDate.ToString("yyyy-MM-dd")" asp-route-endDate="@Model.EndDate.ToString("yyyy-MM-dd")"><i class="fa-solid fa-file-excel"></i> Excel</a><button type="button" class="btn btn-primary" id="printReport"><i class="fa-solid fa-file-pdf"></i> Imprimer / PDF</button></div>
+</div>
+@if (!string.IsNullOrEmpty(Model.Error)) { <div class="alert alert-danger" role="alert">@Model.Error</div> }
+
+<nav class="report-tabs" aria-label="Types de rapports">
+    @foreach (var tab in types)
+    {
+        <a class="report-tab @(Model.Type == tab.Item1 ? "active" : "")" asp-action="Index" asp-route-type="@tab.Item1" asp-route-groupBy="@Model.GroupBy" asp-route-startDate="@Model.StartDate.ToString("yyyy-MM-dd")" asp-route-endDate="@Model.EndDate.ToString("yyyy-MM-dd")"><i class="fa-solid @tab.Item3"></i><span>@tab.Item2</span></a>
+    }
+</nav>
+
+<form asp-action="Index" method="get" class="panel report-filters">
+    <input type="hidden" name="type" value="@Model.Type">
+    <div><label for="startDate" class="form-label">Du</label><input id="startDate" name="startDate" type="date" class="form-control" value="@Model.StartDate.ToString("yyyy-MM-dd")" required></div>
+    <div><label for="endDate" class="form-label">Au</label><input id="endDate" name="endDate" type="date" class="form-control" value="@Model.EndDate.ToString("yyyy-MM-dd")" required></div>
+    <div><label for="groupBy" class="form-label">Regrouper par</label><select id="groupBy" name="groupBy" class="form-select"><option value="day" selected="@(Model.GroupBy == "day")">Jour</option><option value="week" selected="@(Model.GroupBy == "week")">Semaine</option><option value="month" selected="@(Model.GroupBy == "month")">Mois</option><option value="year" selected="@(Model.GroupBy == "year")">Année</option></select></div>
+    <button class="btn btn-primary align-self-end" type="submit"><i class="fa-solid fa-filter"></i> Appliquer</button>
+    <a class="btn btn-outline-secondary align-self-end" asp-action="Index" asp-route-type="@Model.Type">Réinitialiser</a>
+</form>
+
+@if (Model.Type == "overview" || Model.Type == "sales")
+{
+    <section class="report-kpis" aria-label="Indicateurs des ventes">
+        <article class="report-kpi"><span class="report-kpi-icon blue"><i class="fa-solid fa-sack-dollar"></i></span><div><span>Chiffre d'affaires</span><strong>@Model.Revenue.ToMad()</strong><small>@Model.StartDate.ToString("dd/MM/yyyy") – @Model.EndDate.ToString("dd/MM/yyyy")</small></div></article>
+        <article class="report-kpi"><span class="report-kpi-icon cyan"><i class="fa-solid fa-receipt"></i></span><div><span>Nombre de ventes</span><strong>@Model.SalesCount</strong><small>Sur la période sélectionnée</small></div></article>
+        <article class="report-kpi"><span class="report-kpi-icon green"><i class="fa-solid fa-chart-line"></i></span><div><span>Bénéfice estimé</span><strong>@Model.Profit.ToMad()</strong><small>Ventes nettes moins coût des lots vendus</small></div></article>
+        <article class="report-kpi"><span class="report-kpi-icon indigo"><i class="fa-solid fa-basket-shopping"></i></span><div><span>Panier moyen</span><strong>@Model.AverageBasket.ToMad()</strong><small>Chiffre d'affaires / ventes</small></div></article>
+    </section>
+    <section class="panel report-chart-panel"><div class="panel-header"><div><p>Tendance</p><h2>Ventes et bénéfices par @groupingLabel</h2></div></div><div class="report-chart-wrap"><canvas id="reportChart" aria-label="Graphique des ventes et bénéfices"></canvas></div></section>
+}
+
+@if (Model.Type == "overview" || Model.Type == "stock")
+{
+    <section class="panel report-data-panel"><div class="panel-header"><div><p>Inventaire actuel</p><h2>État des stocks</h2></div><div class="report-stock-summary"><span>@Model.AvailableUnits unités</span><span class="text-warning">@Model.LowStockCount stock faible</span><span class="text-danger">@Model.OutOfStockCount rupture</span><span>@Model.ExpiringLotsCount lots expirent sous @Model.ExpiryAlertDays j</span></div></div>
+        <div class="table-tools"><input type="search" class="form-control report-table-search" placeholder="Filtrer les médicaments..." aria-label="Filtrer les médicaments"><span class="report-row-count"></span></div>
+        <div class="table-responsive"><table class="table pharma-table align-middle report-table"><thead><tr><th>Médicament</th><th>Code</th><th class="text-end">Disponible</th><th class="text-end">Seuil</th><th>Péremption proche</th><th>État</th></tr></thead><tbody>
+        @if (Model.Stocks.Count == 0) { <tr><td colspan="6" class="empty-row">Aucun médicament enregistré.</td></tr> } else { @foreach (var stock in Model.Stocks) { <tr><td><a asp-controller="Medicaments" asp-action="Details" asp-route-id="@stock.Id">@stock.Name</a></td><td>@stock.Reference</td><td class="text-end">@stock.Available</td><td class="text-end">@stock.AlertThreshold</td><td>@(stock.NearestExpiry?.ToString("dd/MM/yyyy") ?? "—")</td><td><span class="badge @(stock.Status == "Rupture" ? "text-bg-danger" : stock.Status == "Stock faible" ? "text-bg-warning" : "text-bg-success")">@stock.Status</span></td></tr> } }
+        </tbody></table><div class="report-pagination"><button type="button" class="btn btn-sm btn-outline-secondary report-prev">Précédent</button><span class="report-page-number"></span><button type="button" class="btn btn-sm btn-outline-secondary report-next">Suivant</button></div></div>
+    </section>
+}
+
+@if (Model.Type == "sales")
+{
+    <section class="panel report-data-panel"><div class="panel-header"><div><p>Transactions</p><h2>Ventes enregistrées</h2></div></div><div class="table-tools"><input type="search" class="form-control report-table-search" placeholder="Filtrer les ventes..." aria-label="Filtrer les ventes"><span class="report-row-count"></span></div><div class="table-responsive"><table class="table pharma-table align-middle report-table"><thead><tr><th>Date</th><th>Numéro</th><th>Caissier</th><th>Paiement</th><th class="text-end">Montant</th><th></th></tr></thead><tbody>@if(Model.Sales.Count==0){<tr><td colspan="6" class="empty-row">Aucune vente sur cette période.</td></tr>}else{@foreach(var sale in Model.Sales){<tr><td>@sale.Date.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td>@sale.Number</td><td>@sale.User</td><td>@sale.PaymentMode</td><td class="text-end">@sale.Amount.ToMad()</td><td class="text-end"><a asp-controller="Ventes" asp-action="Details" asp-route-id="@sale.Id">Détails</a></td></tr>}}</tbody></table><div class="report-pagination"><button type="button" class="btn btn-sm btn-outline-secondary report-prev">Précédent</button><span class="report-page-number"></span><button type="button" class="btn btn-sm btn-outline-secondary report-next">Suivant</button></div></div></section>
+}
+
+@if (Model.Type == "profit")
+{
+    <div class="alert alert-info report-note"><i class="fa-solid fa-circle-info"></i> Les nouveaux lots conservent leur prix d'achat unitaire. Pour les lots antérieurs à cette évolution, le calcul utilise le prix d'achat actuel du médicament à titre d'estimation.</div>
+    <section class="report-kpis"><article class="report-kpi"><span class="report-kpi-icon blue"><i class="fa-solid fa-sack-dollar"></i></span><div><span>Ventes nettes</span><strong>@Model.Revenue.ToMad()</strong></div></article><article class="report-kpi"><span class="report-kpi-icon cyan"><i class="fa-solid fa-cart-flatbed"></i></span><div><span>Coût estimé</span><strong>@Model.CostOfGoodsSold.ToMad()</strong></div></article><article class="report-kpi"><span class="report-kpi-icon green"><i class="fa-solid fa-chart-line"></i></span><div><span>Marge estimée</span><strong>@Model.Profit.ToMad()</strong></div></article></section>
+    <section class="panel report-chart-panel"><div class="panel-header"><div><p>Rentabilité</p><h2>Marge estimée par @groupingLabel</h2></div></div><div class="report-chart-wrap"><canvas id="reportChart" aria-label="Graphique des bénéfices"></canvas></div></section>
+    <section class="panel report-data-panel"><div class="panel-header"><div><p>Détail</p><h2>Coûts et marges par médicament</h2></div></div><div class="table-tools"><input type="search" class="form-control report-table-search" placeholder="Filtrer les médicaments..." aria-label="Filtrer les médicaments"><span class="report-row-count"></span></div><div class="table-responsive"><table class="table pharma-table align-middle report-table"><thead><tr><th>Médicament</th><th class="text-end">Unités vendues</th><th class="text-end">Ventes nettes</th><th class="text-end">Coût estimé</th><th class="text-end">Marge estimée</th></tr></thead><tbody>@if(Model.Profits.Count==0){<tr><td colspan="5" class="empty-row">Aucune vente sur cette période.</td></tr>}else{@foreach(var line in Model.Profits){<tr><td>@line.Medicine</td><td class="text-end">@line.UnitsSold</td><td class="text-end">@line.Revenue.ToMad()</td><td class="text-end">@line.Cost.ToMad()</td><td class="text-end fw-semibold">@line.Profit.ToMad()</td></tr>}}</tbody></table><div class="report-pagination"><button type="button" class="btn btn-sm btn-outline-secondary report-prev">Précédent</button><span class="report-page-number"></span><button type="button" class="btn btn-sm btn-outline-secondary report-next">Suivant</button></div></div></section>
+}
+
+@if (Model.Type == "suppliers")
+{
+    <div class="alert alert-info report-note"><i class="fa-solid fa-circle-info"></i> Seuls les approvisionnements enregistrés avec un fournisseur sont comptabilisés. Les prix saisis à la réception sont conservés par lot; les anciennes données sans prix d'achat restent estimées au prix actuel.</div>
+    <section class="panel report-data-panel"><div class="panel-header"><div><p>Achats sur la période</p><h2>Approvisionnements par fournisseur</h2></div><strong class="panel-total">@Model.Suppliers.Count fournisseur(s)</strong></div><div class="table-tools"><input type="search" class="form-control report-table-search" placeholder="Filtrer les fournisseurs..." aria-label="Filtrer les fournisseurs"><span class="report-row-count"></span></div><div class="table-responsive"><table class="table pharma-table align-middle report-table"><thead><tr><th>Fournisseur</th><th class="text-end">Livraisons</th><th class="text-end">Unités reçues</th><th class="text-end">Achats estimés</th><th></th></tr></thead><tbody>@if(Model.Suppliers.Count==0){<tr><td colspan="5" class="empty-row">Aucun approvisionnement associé à un fournisseur sur cette période.</td></tr>}else{@foreach(var supplier in Model.Suppliers){<tr><td>@supplier.Supplier</td><td class="text-end">@supplier.Deliveries</td><td class="text-end">@supplier.UnitsReceived</td><td class="text-end">@supplier.EstimatedPurchaseAmount.ToMad()</td><td class="text-end"><a asp-controller="Fournisseurs" asp-action="Details" asp-route-id="@supplier.SupplierId">Détails</a></td></tr>}}</tbody></table><div class="report-pagination"><button type="button" class="btn btn-sm btn-outline-secondary report-prev">Précédent</button><span class="report-page-number"></span><button type="button" class="btn btn-sm btn-outline-secondary report-next">Suivant</button></div></div></section>
+    <section class="panel report-data-panel supplier-history-panel"><div class="panel-header"><div><p>Traçabilité des réceptions</p><h2>Historique détaillé des approvisionnements</h2></div><strong class="panel-total">@Model.SupplierPurchases.Count réception(s)</strong></div><div class="table-tools"><input type="search" class="form-control report-table-search" placeholder="Filtrer les réceptions..." aria-label="Filtrer l'historique des approvisionnements"><span class="report-row-count"></span></div><div class="table-responsive"><table class="table pharma-table align-middle report-table"><thead><tr><th>Date</th><th>Document</th><th>Fournisseur</th><th>Médicament / lot</th><th class="text-end">Quantité</th><th class="text-end">Montant d'achat</th></tr></thead><tbody>@if(Model.SupplierPurchases.Count==0){<tr><td colspan="6" class="empty-row">Aucun détail d'approvisionnement sur cette période.</td></tr>}else{@foreach(var purchase in Model.SupplierPurchases){<tr><td>@purchase.Date.ToLocalTime().ToString("dd/MM/yyyy")</td><td>@purchase.DocumentReference</td><td><a asp-controller="Fournisseurs" asp-action="Details" asp-route-id="@purchase.SupplierId">@purchase.Supplier</a></td><td>@purchase.Medicine <small class="text-muted">(@purchase.Lot)</small></td><td class="text-end">@purchase.Quantity</td><td class="text-end">@purchase.EstimatedAmount.ToMad()</td></tr>}}</tbody></table><div class="report-pagination"><button type="button" class="btn btn-sm btn-outline-secondary report-prev">Précédent</button><span class="report-page-number"></span><button type="button" class="btn btn-sm btn-outline-secondary report-next">Suivant</button></div></div></section>
+}
+
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+(() => {
+    const printButton = document.getElementById('printReport');
+    printButton?.addEventListener('click', () => window.print());
+
+    const renderReportTables = [];
+    document.querySelectorAll('.report-table').forEach(table => {
+        const body = table.tBodies[0];
+        if (!body) return;
+        const rows = Array.from(body.rows).filter(row => !row.querySelector('.empty-row'));
+        const search = table.closest('.report-data-panel')?.querySelector('.report-table-search');
+        const countLabel = table.closest('.report-data-panel')?.querySelector('.report-row-count');
+        const previous = table.closest('.report-data-panel')?.querySelector('.report-prev');
+        const next = table.closest('.report-data-panel')?.querySelector('.report-next');
+        const pageLabel = table.closest('.report-data-panel')?.querySelector('.report-page-number');
+        const pageSize = 10;
+        let page = 0;
+        function render() {
+            const term = (search?.value || '').trim().toLocaleLowerCase('fr');
+            const matching = rows.filter(row => row.textContent.toLocaleLowerCase('fr').includes(term));
+            const pageCount = Math.max(1, Math.ceil(matching.length / pageSize));
+            page = Math.min(page, pageCount - 1);
+            rows.forEach(row => row.hidden = true);
+            matching.slice(page * pageSize, (page + 1) * pageSize).forEach(row => row.hidden = false);
+            if (countLabel) countLabel.textContent = `${matching.length} résultat(s)`;
+            if (pageLabel) pageLabel.textContent = `${page + 1} / ${pageCount}`;
+            if (previous) previous.disabled = page === 0;
+            if (next) next.disabled = page >= pageCount - 1;
+        }
+        search?.addEventListener('input', () => { page = 0; render(); });
+        previous?.addEventListener('click', () => { page = Math.max(0, page - 1); render(); });
+        next?.addEventListener('click', () => { page++; render(); });
+        renderReportTables.push(render);
+        render();
+    });
+    window.addEventListener('beforeprint', () => document.querySelectorAll('.report-table tbody tr').forEach(row => row.hidden = false));
+    window.addEventListener('afterprint', () => renderReportTables.forEach(render => render()));
+
+    const canvas = document.getElementById('reportChart');
+    if (canvas && window.Chart) {
+        const labels = @Html.Raw(JsonSerializer.Serialize(Model.Periods.Select(period => period.Label)));
+        const revenues = @Html.Raw(JsonSerializer.Serialize(Model.Periods.Select(period => period.Revenue)));
+        const profits = @Html.Raw(JsonSerializer.Serialize(Model.Periods.Select(period => period.Profit)));
+        new Chart(canvas, {
+            type: 'line',
+            data: { labels, datasets: [
+                { label: 'Ventes nettes (MAD)', data: revenues, borderColor: '#1769aa', backgroundColor: 'rgba(23,105,170,.12)', fill: true, tension: .3 },
+                { label: 'Bénéfice estimé (MAD)', data: profits, borderColor: '#27a8ce', backgroundColor: 'rgba(39,168,206,.08)', fill: true, tension: .3 }
+            ] },
+            options: { responsive: true, maintainAspectRatio: false, interaction: { intersect: false, mode: 'index' }, scales: { y: { beginAtZero: true } } }
+        });
+    }
+})();
+</script>
+}

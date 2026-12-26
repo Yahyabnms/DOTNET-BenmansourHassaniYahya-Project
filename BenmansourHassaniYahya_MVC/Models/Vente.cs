@@ -22,6 +22,9 @@ public class Vente
     [Column(TypeName = "decimal(18,2)")]
     public decimal Total { get; set; }
 
+    [Required, StringLength(30)]
+    public string ModePaiement { get; set; } = "Espèces";
+
     public int UtilisateurId { get; set; }
     public Utilisateur Utilisateur { get; set; } = null!;
 

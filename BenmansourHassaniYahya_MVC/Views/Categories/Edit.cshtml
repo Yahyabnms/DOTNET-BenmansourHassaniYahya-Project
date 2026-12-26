@@ -1,0 +1,15 @@
+@model CategorieFormViewModel
+@{
+    ViewData["Title"] = "Modifier une catégorie";
+}
+
+<div class="dashboard-heading"><div><p class="dashboard-eyebrow">Catalogue</p><h1>Modifier la catégorie</h1></div></div>
+<div class="panel form-panel">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <partial name="_Form" model="Model" />
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Enregistrer les modifications</button>
+            <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Annuler</a>
+        </div>
+    </form>
+</div>

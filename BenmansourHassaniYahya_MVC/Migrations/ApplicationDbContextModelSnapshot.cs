@@ -148,6 +148,38 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.ToTable("Fournisseurs");
                 });
 
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.HistoriqueConnexion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AdresseIp")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<bool>("Reussie")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Date");
+
+                    b.HasIndex("Email");
+
+                    b.ToTable("HistoriquesConnexion");
+                });
+
             modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Lot", b =>
                 {
                     b.Property<int>("Id")
@@ -172,6 +204,10 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("PrixAchatUnitaire")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("QuantiteDisponible")
                         .HasColumnType("int");
@@ -210,10 +246,16 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<int?>("FournisseurId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Nom")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal>("PrixAchat")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("PrixVente")
                         .HasColumnType("decimal(18,2)");
@@ -229,6 +271,8 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CategorieId");
+
+                    b.HasIndex("FournisseurId");
 
                     b.HasIndex("Reference")
                         .IsUnique();
@@ -280,6 +324,64 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                         {
                             t.HasCheckConstraint("CK_MouvementStock_Type", "[Type] IN ('ENTREE','VENTE','CORRECTION','RETOUR')");
                         });
+                });
+
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.NotificationUtilisateur", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Cle")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<DateTime>("CreeLe")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Lue")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LueLe")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("UtilisateurId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UtilisateurId", "Cle")
+                        .IsUnique();
+
+                    b.HasIndex("UtilisateurId", "Active", "Lue");
+
+                    b.ToTable("Notifications");
                 });
 
             modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.ParametreSysteme", b =>
@@ -362,6 +464,11 @@ namespace BenmansourHassaniYahya_MVC.Migrations
 
                     b.Property<DateTime>("DateVente")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("ModePaiement")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
 
                     b.Property<string>("NumeroVente")
                         .IsRequired()
@@ -449,7 +556,14 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Fournisseur", "Fournisseur")
+                        .WithMany("Medicaments")
+                        .HasForeignKey("FournisseurId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Categorie");
+
+                    b.Navigation("Fournisseur");
                 });
 
             modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.MouvementStock", b =>
@@ -477,6 +591,15 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.Navigation("Vente");
                 });
 
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.NotificationUtilisateur", b =>
+                {
+                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Utilisateur", null)
+                        .WithMany()
+                        .HasForeignKey("UtilisateurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Vente", b =>
                 {
                     b.HasOne("BenmansourHassaniYahya_MVC.Models.Utilisateur", "Utilisateur")
@@ -501,6 +624,8 @@ namespace BenmansourHassaniYahya_MVC.Migrations
             modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Fournisseur", b =>
                 {
                     b.Navigation("Approvisionnements");
+
+                    b.Navigation("Medicaments");
                 });
 
             modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Lot", b =>
