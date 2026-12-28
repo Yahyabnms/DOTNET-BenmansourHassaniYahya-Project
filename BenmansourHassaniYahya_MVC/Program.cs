@@ -76,6 +76,11 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await db.Database.MigrateAsync();
+}
 await BootstrapAdminSeeder.SeedAsync(app.Services, builder.Configuration);
 if (app.Environment.IsDevelopment())
 {
