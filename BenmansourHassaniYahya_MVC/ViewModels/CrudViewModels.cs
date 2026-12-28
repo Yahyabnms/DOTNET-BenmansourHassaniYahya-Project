@@ -29,10 +29,14 @@ public sealed record CrudFormViewModel(
 
 public static class CrudViewModelFactory
 {
-    public static IReadOnlyList<CrudFieldViewModel> CreateFields<T>(T entity, bool forForm, bool isCreate = false, bool includeKey = false)
-        where T : class
+    public static IReadOnlyList<CrudFieldViewModel> CreateFields(object entity, bool forForm, bool isCreate = false, bool includeKey = false)
     {
-        return typeof(T)
+        return CreateFieldsForType(entity, entity.GetType(), forForm, isCreate, includeKey);
+    }
+
+    private static IReadOnlyList<CrudFieldViewModel> CreateFieldsForType(object entity, Type entityType, bool forForm, bool isCreate, bool includeKey)
+    {
+        return entityType
             .GetProperties(BindingFlags.Instance | BindingFlags.Public)
             .Where(property => property.CanRead && IsScalar(property.PropertyType))
             .Where(property => !forForm || property.CanWrite)
@@ -44,14 +48,13 @@ public static class CrudViewModelFactory
             .ToList();
     }
 
-    public static string GetId<T>(T entity) where T : class
+    public static string GetId(object entity)
     {
-        var id = typeof(T).GetProperty("Id", BindingFlags.Instance | BindingFlags.Public);
+        var id = entity.GetType().GetProperty("Id", BindingFlags.Instance | BindingFlags.Public);
         return id?.GetValue(entity)?.ToString() ?? string.Empty;
     }
 
-    private static CrudFieldViewModel? CreateField<T>(PropertyInfo property, T entity, bool forForm, bool isCreate)
-        where T : class
+    private static CrudFieldViewModel? CreateField(PropertyInfo property, object entity, bool forForm, bool isCreate)
     {
         var isSensitive = property.Name == "MotDePasseHash";
         var value = property.GetValue(entity);

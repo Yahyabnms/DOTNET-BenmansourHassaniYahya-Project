@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace BenmansourHassaniYahya_MVC.Controllers;
 
-public abstract class CrudController<T> : Controller where T : class, new()
+public abstract class CrudController : Controller
 {
     private const string IndexViewPath = "~/Views/Shared/Crud/Index.cshtml";
     private const string FormViewPath = "~/Views/Shared/Crud/Form.cshtml";
@@ -20,10 +20,12 @@ public abstract class CrudController<T> : Controller where T : class, new()
     }
 
     protected abstract string EntityName { get; }
+    protected abstract Type EntityType { get; }
+    protected abstract IQueryable EntitySet { get; }
 
     public async Task<IActionResult> Index()
     {
-        var records = await _dbContext.Set<T>().AsNoTracking().ToListAsync();
+        var records = await EntitySet.Cast<object>().ToListAsync();
         var rows = records.Select(entity => new CrudRecordViewModel(
             CrudViewModelFactory.GetId(entity),
             CrudViewModelFactory.CreateFields(entity, forForm: false))).ToList();
@@ -38,7 +40,7 @@ public abstract class CrudController<T> : Controller where T : class, new()
             return NotFound();
         }
 
-        var entity = await _dbContext.Set<T>().FindAsync(id.Value);
+        var entity = await _dbContext.FindAsync(EntityType, id.Value);
         return entity is null
             ? NotFound()
             : View(DetailsViewPath, new CrudFormViewModel(EntityName, ControllerName, string.Empty,
@@ -47,23 +49,30 @@ public abstract class CrudController<T> : Controller where T : class, new()
 
     public IActionResult Create()
     {
-        return View(FormViewPath, BuildForm(new T(), nameof(Create), isCreate: true));
+        return View(FormViewPath, BuildForm(CreateEntity(), nameof(Create), isCreate: true));
     }
 
     [HttpPost]
+    [ActionName("Create")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(T entity)
+    public async Task<IActionResult> CreateSubmitted()
     {
+        var entity = CreateEntity();
+        if (!await TryUpdateModelAsync(entity, EntityType, string.Empty))
+        {
+            return View(FormViewPath, BuildForm(entity, nameof(Create), isCreate: true));
+        }
+
         PrepareForCreate(entity);
         if (!ModelState.IsValid)
         {
             return View(FormViewPath, BuildForm(entity, nameof(Create), isCreate: true));
         }
 
-        var cleanEntity = new T();
+        var cleanEntity = CreateEntity();
         _dbContext.Entry(cleanEntity).CurrentValues.SetValues(entity);
         ResetGeneratedKey(cleanEntity);
-        _dbContext.Set<T>().Add(cleanEntity);
+        _dbContext.Add(cleanEntity);
         await _dbContext.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
@@ -75,20 +84,27 @@ public abstract class CrudController<T> : Controller where T : class, new()
             return NotFound();
         }
 
-        var entity = await _dbContext.Set<T>().FindAsync(id.Value);
+        var entity = await _dbContext.FindAsync(EntityType, id.Value);
         return entity is null
             ? NotFound()
             : View(FormViewPath, BuildForm(entity, nameof(Edit), isCreate: false));
     }
 
     [HttpPost]
+    [ActionName("Edit")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, T entity)
+    public async Task<IActionResult> EditSubmitted(int id)
     {
-        var existingEntity = await _dbContext.Set<T>().FindAsync(id);
+        var existingEntity = await _dbContext.FindAsync(EntityType, id);
         if (existingEntity is null)
         {
             return NotFound();
+        }
+
+        var entity = CreateEntity();
+        if (!await TryUpdateModelAsync(entity, EntityType, string.Empty))
+        {
+            return View(FormViewPath, BuildForm(entity, nameof(Edit), isCreate: false));
         }
 
         PrepareForEdit(entity, existingEntity);
@@ -120,7 +136,7 @@ public abstract class CrudController<T> : Controller where T : class, new()
             return NotFound();
         }
 
-        var entity = await _dbContext.Set<T>().FindAsync(id.Value);
+        var entity = await _dbContext.FindAsync(EntityType, id.Value);
         return entity is null
             ? NotFound()
             : View(DeleteViewPath, new CrudFormViewModel(EntityName, ControllerName, string.Empty,
@@ -131,13 +147,13 @@ public abstract class CrudController<T> : Controller where T : class, new()
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var entity = await _dbContext.Set<T>().FindAsync(id);
+        var entity = await _dbContext.FindAsync(EntityType, id);
         if (entity is null)
         {
             return NotFound();
         }
 
-        _dbContext.Set<T>().Remove(entity);
+        _dbContext.Remove(entity);
         try
         {
             await _dbContext.SaveChangesAsync();
@@ -153,17 +169,23 @@ public abstract class CrudController<T> : Controller where T : class, new()
         return RedirectToAction(nameof(Index));
     }
 
-    protected virtual void PrepareForCreate(T entity)
+    protected virtual object CreateEntity()
+    {
+        return Activator.CreateInstance(EntityType)
+            ?? throw new InvalidOperationException($"Impossible de créer une instance de {EntityType.Name}.");
+    }
+
+    protected virtual void PrepareForCreate(object entity)
     {
     }
 
-    protected virtual void PrepareForEdit(T submittedEntity, T existingEntity)
+    protected virtual void PrepareForEdit(object submittedEntity, object existingEntity)
     {
     }
 
-    private void ResetGeneratedKey(T entity)
+    private void ResetGeneratedKey(object entity)
     {
-        var key = _dbContext.Model.FindEntityType(typeof(T))?.FindPrimaryKey()?.Properties
+        var key = _dbContext.Model.FindEntityType(EntityType)?.FindPrimaryKey()?.Properties
             .SingleOrDefault(property => property.ValueGenerated == Microsoft.EntityFrameworkCore.Metadata.ValueGenerated.OnAdd);
         if (key?.PropertyInfo is not null && key.ClrType.IsValueType)
         {
@@ -171,7 +193,7 @@ public abstract class CrudController<T> : Controller where T : class, new()
         }
     }
 
-    private CrudFormViewModel BuildForm(T entity, string actionName, bool isCreate)
+    private CrudFormViewModel BuildForm(object entity, string actionName, bool isCreate)
     {
         var fields = CrudViewModelFactory.CreateFields(entity, forForm: true, isCreate: isCreate);
         var fieldsWithPostedValues = fields.Select(field =>
