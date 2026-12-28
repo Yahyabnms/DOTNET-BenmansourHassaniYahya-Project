@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using BenmansourHassaniYahya_MVC.Data;
-using BenmansourHassaniYahya_MVC.Models;
+using BenmansourHassaniYahya_MVC.Entities;
 using BenmansourHassaniYahya_MVC.Security;
 using BenmansourHassaniYahya_MVC.ViewModels;
 using Microsoft.AspNetCore.Authentication;

@@ -1,5 +1,5 @@
 using BenmansourHassaniYahya_MVC.Data;
-using BenmansourHassaniYahya_MVC.Models;
+using BenmansourHassaniYahya_MVC.Entities;
 using Microsoft.AspNetCore.Identity;
 
 namespace BenmansourHassaniYahya_MVC.Controllers;

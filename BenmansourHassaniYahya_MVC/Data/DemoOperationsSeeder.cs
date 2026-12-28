@@ -1,4 +1,4 @@
-using BenmansourHassaniYahya_MVC.Models;
+using BenmansourHassaniYahya_MVC.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace BenmansourHassaniYahya_MVC.Data;

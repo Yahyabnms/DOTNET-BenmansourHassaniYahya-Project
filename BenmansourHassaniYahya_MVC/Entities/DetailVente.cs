@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace BenmansourHassaniYahya_MVC.Models;
+namespace BenmansourHassaniYahya_MVC.Entities;
 
 public class DetailVente
 {

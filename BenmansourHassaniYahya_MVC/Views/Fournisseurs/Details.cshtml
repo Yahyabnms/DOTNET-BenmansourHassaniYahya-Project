@@ -1,4 +1,4 @@
-@model BenmansourHassaniYahya_MVC.Models.Fournisseur
+@model BenmansourHassaniYahya_MVC.Entities.Fournisseur
 @{ ViewData["Title"] = "Détails fournisseur"; }
 <div class="dashboard-heading"><div><p class="dashboard-eyebrow">Fournisseurs</p><h1>@Model.Nom</h1></div><div><a class="btn btn-outline-primary" asp-action="Index">Retour</a> <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Modifier</a></div></div>
 <div class="panel form-panel"><dl class="details-grid"><dt>Téléphone</dt><dd>@(Model.Telephone??"—")</dd><dt>Email</dt><dd>@(Model.Email??"—")</dd><dt>Adresse</dt><dd>@(Model.Adresse??"—")</dd><dt>Informations</dt><dd>@(Model.Contact??"—")</dd></dl></div>

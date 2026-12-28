@@ -22,7 +22,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Approvisionnement", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Approvisionnement", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -51,7 +51,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.ToTable("Approvisionnements");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Categorie", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Categorie", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -76,7 +76,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.DetailVente", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.DetailVente", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -112,7 +112,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                         });
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Fournisseur", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Fournisseur", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -148,7 +148,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.ToTable("Fournisseurs");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.HistoriqueConnexion", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.HistoriqueConnexion", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -180,7 +180,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.ToTable("HistoriquesConnexion");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Lot", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Lot", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -228,7 +228,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                         });
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Medicament", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Medicament", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -280,7 +280,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.ToTable("Medicaments");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.MouvementStock", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.MouvementStock", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -326,7 +326,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                         });
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.NotificationUtilisateur", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.NotificationUtilisateur", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -384,7 +384,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.ToTable("Notifications");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.ParametreSysteme", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.ParametreSysteme", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -410,7 +410,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.ToTable("ParametresSysteme");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Utilisateur", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Utilisateur", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -454,7 +454,7 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.ToTable("Utilisateurs");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Vente", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Vente", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -500,9 +500,9 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                         });
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Approvisionnement", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Approvisionnement", b =>
                 {
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Fournisseur", "Fournisseur")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Fournisseur", "Fournisseur")
                         .WithMany("Approvisionnements")
                         .HasForeignKey("FournisseurId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -511,15 +511,15 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.Navigation("Fournisseur");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.DetailVente", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.DetailVente", b =>
                 {
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Lot", "Lot")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Lot", "Lot")
                         .WithMany("DetailsVente")
                         .HasForeignKey("LotId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Vente", "Vente")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Vente", "Vente")
                         .WithMany("DetailsVente")
                         .HasForeignKey("VenteId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -530,14 +530,14 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.Navigation("Vente");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Lot", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Lot", b =>
                 {
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Approvisionnement", "Approvisionnement")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Approvisionnement", "Approvisionnement")
                         .WithMany("Lots")
                         .HasForeignKey("ApprovisionnementId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Medicament", "Medicament")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Medicament", "Medicament")
                         .WithMany("Lots")
                         .HasForeignKey("MedicamentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -548,15 +548,15 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.Navigation("Medicament");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Medicament", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Medicament", b =>
                 {
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Categorie", "Categorie")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Categorie", "Categorie")
                         .WithMany("Medicaments")
                         .HasForeignKey("CategorieId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Fournisseur", "Fournisseur")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Fournisseur", "Fournisseur")
                         .WithMany("Medicaments")
                         .HasForeignKey("FournisseurId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -566,21 +566,21 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.Navigation("Fournisseur");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.MouvementStock", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.MouvementStock", b =>
                 {
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Lot", "Lot")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Lot", "Lot")
                         .WithMany("MouvementsStock")
                         .HasForeignKey("LotId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Utilisateur", "Utilisateur")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Utilisateur", "Utilisateur")
                         .WithMany("MouvementsStock")
                         .HasForeignKey("UtilisateurId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Vente", "Vente")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Vente", "Vente")
                         .WithMany()
                         .HasForeignKey("VenteId");
 
@@ -591,18 +591,18 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.Navigation("Vente");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.NotificationUtilisateur", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.NotificationUtilisateur", b =>
                 {
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Utilisateur", null)
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Utilisateur", null)
                         .WithMany()
                         .HasForeignKey("UtilisateurId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Vente", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Vente", b =>
                 {
-                    b.HasOne("BenmansourHassaniYahya_MVC.Models.Utilisateur", "Utilisateur")
+                    b.HasOne("BenmansourHassaniYahya_MVC.Entities.Utilisateur", "Utilisateur")
                         .WithMany("Ventes")
                         .HasForeignKey("UtilisateurId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -611,43 +611,43 @@ namespace BenmansourHassaniYahya_MVC.Migrations
                     b.Navigation("Utilisateur");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Approvisionnement", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Approvisionnement", b =>
                 {
                     b.Navigation("Lots");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Categorie", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Categorie", b =>
                 {
                     b.Navigation("Medicaments");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Fournisseur", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Fournisseur", b =>
                 {
                     b.Navigation("Approvisionnements");
 
                     b.Navigation("Medicaments");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Lot", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Lot", b =>
                 {
                     b.Navigation("DetailsVente");
 
                     b.Navigation("MouvementsStock");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Medicament", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Medicament", b =>
                 {
                     b.Navigation("Lots");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Utilisateur", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Utilisateur", b =>
                 {
                     b.Navigation("MouvementsStock");
 
                     b.Navigation("Ventes");
                 });
 
-            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Models.Vente", b =>
+            modelBuilder.Entity("BenmansourHassaniYahya_MVC.Entities.Vente", b =>
                 {
                     b.Navigation("DetailsVente");
                 });

@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using BenmansourHassaniYahya_MVC.Models;
+using BenmansourHassaniYahya_MVC.Entities;
 using BenmansourHassaniYahya_MVC.Security;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

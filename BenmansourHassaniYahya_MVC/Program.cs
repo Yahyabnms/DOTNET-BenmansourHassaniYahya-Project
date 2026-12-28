@@ -1,5 +1,5 @@
 using BenmansourHassaniYahya_MVC.Data;
-using BenmansourHassaniYahya_MVC.Models;
+using BenmansourHassaniYahya_MVC.Entities;
 using BenmansourHassaniYahya_MVC.Security;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;

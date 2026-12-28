@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace BenmansourHassaniYahya_MVC.Models;
+namespace BenmansourHassaniYahya_MVC.Entities;
 
 public class Lot
 {
