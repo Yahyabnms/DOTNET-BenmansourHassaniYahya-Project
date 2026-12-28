@@ -116,7 +116,7 @@ dotnet run
 
 | Document | Sujet |
 |----------|-------|
-| [README.md](README.md) | Vue d'ensemble |
+| [README.md](../README.md) | Vue d'ensemble |
 | [GUIDE_UTILISATION.md](GUIDE_UTILISATION.md) | Mode d'emploi |
 | [DOCUMENTATION_TECHNIQUE.md](DOCUMENTATION_TECHNIQUE.md) | Architecture |
 | [FAQ.md](FAQ.md) | Questions fréquentes |

@@ -8,7 +8,7 @@ Bienvenue! Voici l'index complet de toute la documentation du projet **PharmaMgt
 
 **Nouveau dans le projet?** Commencez ici:
 
-1. 📖 [README.md](README.md) - Vue d'ensemble du projet
+1. 📖 [README.md](../README.md) - Vue d'ensemble du projet
 2. 🚀 [GUIDE_UTILISATION.md](GUIDE_UTILISATION.md) - Comment utiliser l'application
 3. 🎮 Lancer: `run.bat` (Windows) ou `run.sh` (Linux/Mac)
 
@@ -34,7 +34,7 @@ Bienvenue! Voici l'index complet de toute la documentation du projet **PharmaMgt
 | Document | Description | Sections |
 |----------|-------------|----------|
 | [CHECKLIST_DEPLOIEMENT.md](CHECKLIST_DEPLOIEMENT.md) | Préparation et déploiement | Sécurité, Performance, Tests, Monitoring |
-| [README.md](README.md) - Installation | Installation et configuration | Prérequis, Étapes, Configuration |
+| [README.md](../README.md) - Installation | Installation et configuration | Prérequis, Étapes, Configuration |
 
 ### Résumé du projet
 | Document | Description | Sections |
@@ -46,8 +46,8 @@ Bienvenue! Voici l'index complet de toute la documentation du projet **PharmaMgt
 ## 🗂️ Documentation par section
 
 ### Installation et Lancement
-- 📖 [README.md](README.md) - Installation et prérequis
-- 🚀 [run.bat / run.sh](run.bat) - Scripts de lancement
+- 📖 [README.md](../README.md) - Installation et prérequis
+- 🚀 [run.bat / run.sh](../scripts/run.bat) - Scripts de lancement
 - 📋 [GUIDE_UTILISATION.md](GUIDE_UTILISATION.md) - Lancement rapide
 
 ### Utilisation quotidienne
@@ -62,7 +62,7 @@ Bienvenue! Voici l'index complet de toute la documentation du projet **PharmaMgt
 
 ### Déploiement et Production
 - ✅ [CHECKLIST_DEPLOIEMENT.md](CHECKLIST_DEPLOIEMENT.md) - Checklist complète
-- 🔐 [README.md](README.md) - Recommandations de sécurité
+- 🔐 [README.md](../README.md) - Recommandations de sécurité
 - 📊 [DOCUMENTATION_TECHNIQUE.md](DOCUMENTATION_TECHNIQUE.md) - Configuration
 
 ---
@@ -90,14 +90,14 @@ Bienvenue! Voici l'index complet de toute la documentation du projet **PharmaMgt
 
 ### 👨‍💼 Gestionnaire/Chef de projet
 **Lire dans cet ordre:**
-1. [README.md](README.md) - Vue d'ensemble
+1. [README.md](../README.md) - Vue d'ensemble
 2. [RESUME_CREATION.md](RESUME_CREATION.md) - Ce qui a été fait
 3. [VUE_ENSEMBLE.md](VUE_ENSEMBLE.md) - Architecture globale
 4. [CHECKLIST_DEPLOIEMENT.md](CHECKLIST_DEPLOIEMENT.md) - Prêt pour production?
 
 ### 👨‍💻 Développeur débutant
 **Lire dans cet ordre:**
-1. [README.md](README.md) - Installation
+1. [README.md](../README.md) - Installation
 2. [GUIDE_UTILISATION.md](GUIDE_UTILISATION.md) - Comment ça marche
 3. [VUE_ENSEMBLE.md](VUE_ENSEMBLE.md) - Architecture
 4. [DOCUMENTATION_TECHNIQUE.md](DOCUMENTATION_TECHNIQUE.md) - Détails techniques
@@ -111,14 +111,14 @@ Bienvenue! Voici l'index complet de toute la documentation du projet **PharmaMgt
 
 ### 🏗️ DevOps/Administrateur système
 **Lire dans cet ordre:**
-1. [README.md](README.md) - Installation
+1. [README.md](../README.md) - Installation
 2. [CHECKLIST_DEPLOIEMENT.md](CHECKLIST_DEPLOIEMENT.md) - Préparation prod
 3. [DOCUMENTATION_TECHNIQUE.md](DOCUMENTATION_TECHNIQUE.md) - Configuration
 4. [GUIDE_EXTENSION.md](GUIDE_EXTENSION.md) - Maintenance
 
 ### 👥 Utilisateur final
 **Lire dans cet ordre:**
-1. [run.bat / run.sh](run.bat) - Lancer l'app
+1. [run.bat / run.sh](../scripts/run.bat) - Lancer l'app
 2. [GUIDE_UTILISATION.md](GUIDE_UTILISATION.md) - Comment utiliser
 3. [FAQ.md](FAQ.md) - Questions fréquentes
 
@@ -127,9 +127,9 @@ Bienvenue! Voici l'index complet de toute la documentation du projet **PharmaMgt
 ## 🔍 Rechercher par sujet
 
 ### Installation et Démarrage
-- Comment installer? → [README.md](README.md)
+- Comment installer? → [README.md](../README.md)
 - Comment lancer? → [GUIDE_UTILISATION.md](GUIDE_UTILISATION.md)
-- Scripts de lancement? → [run.bat](run.bat) / [run.sh](run.sh)
+- Scripts de lancement? → [run.bat](../scripts/run.bat) / [run.sh](../scripts/run.sh)
 
 ### Utilisation
 - Pages disponibles? → [GUIDE_UTILISATION.md](GUIDE_UTILISATION.md)
@@ -144,7 +144,7 @@ Bienvenue! Voici l'index complet de toute la documentation du projet **PharmaMgt
 
 ### Déploiement
 - Prêt pour prod? → [CHECKLIST_DEPLOIEMENT.md](CHECKLIST_DEPLOIEMENT.md)
-- Sécurité? → [README.md](README.md) + [CHECKLIST_DEPLOIEMENT.md](CHECKLIST_DEPLOIEMENT.md)
+- Sécurité? → [README.md](../README.md) + [CHECKLIST_DEPLOIEMENT.md](CHECKLIST_DEPLOIEMENT.md)
 - Performance? → [CHECKLIST_DEPLOIEMENT.md](CHECKLIST_DEPLOIEMENT.md)
 
 ### Questions fréquentes

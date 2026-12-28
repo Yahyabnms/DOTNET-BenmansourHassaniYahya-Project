@@ -110,16 +110,11 @@ En environnement `Development`, les seeders peuvent ajouter des données de cata
 ## Structure du projet
 
 ```text
-BenmansourHassaniYahya_MVC/
-├── Controllers/       # Actions MVC et autorisations
-├── Data/              # DbContext et seeders
-├── Formatting/        # Formatage des montants
-├── Migrations/        # Migrations Entity Framework Core
-├── Models/            # Entités métier
-├── Security/          # Rôles et politiques d'accès
-├── ViewModels/        # Modèles dédiés aux vues
-├── Views/             # Vues Razor
-└── wwwroot/           # CSS et JavaScript
+.
+├── BenmansourHassaniYahya_MVC/  # Projet ASP.NET Core MVC
+├── docs/                        # Documentation du projet
+├── scripts/                     # Scripts de lancement
+└── BenmansourHassaniYahya_MVC.slnx
 ```
 
 ## Notes

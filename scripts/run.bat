@@ -3,6 +3,8 @@ REM Script de lancement - PharmaMgt (Windows)
 REM Utilisation: run.bat
 
 cls
+set "PROJECT_ROOT=%~dp0.."
+
 echo ================================
 echo    PharmaMgt - Lancement
 echo ================================
@@ -18,7 +20,7 @@ if errorlevel 1 (
 )
 
 REM Changer de repertoire
-cd BenmansourHassaniYahya_MVC
+cd /d "%PROJECT_ROOT%\BenmansourHassaniYahya_MVC"
 if errorlevel 1 (
 	echo [ERREUR] Repertoire non trouve
 	pause

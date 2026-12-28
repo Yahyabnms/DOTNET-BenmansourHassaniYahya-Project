@@ -2,6 +2,9 @@
 # Script de lancement - PharmaMgt
 # Utilisation: ./run.sh (Linux/Mac) ou run.bat (Windows)
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
 echo "================================"
 echo "   PharmaMgt - Lancement"
 echo "================================"
@@ -12,7 +15,7 @@ echo "✓ Vérification de .NET..."
 dotnet --version || { echo "❌ .NET n'est pas installé"; exit 1; }
 
 # Changer de répertoire
-cd BenmansourHassaniYahya_MVC || { echo "❌ Répertoire non trouvé"; exit 1; }
+cd "$PROJECT_ROOT/BenmansourHassaniYahya_MVC" || { echo "❌ Répertoire non trouvé"; exit 1; }
 
 # Restaurer les dépendances
 echo ""

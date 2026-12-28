@@ -413,9 +413,9 @@
   },
   "scripts": {
     "launch": {
-      "windows": "run.bat",
-      "linux": "run.sh",
-      "macos": "run.sh"
+      "windows": "scripts/run.bat",
+      "linux": "scripts/run.sh",
+      "macos": "scripts/run.sh"
     },
     "build": "dotnet build",
     "clean": "dotnet clean",
@@ -424,17 +424,17 @@
   },
   "links": {
     "documentation": {
-      "index": "INDEX_DOCUMENTATION.md",
+      "index": "docs/INDEX_DOCUMENTATION.md",
       "readme": "README.md",
-      "quickstart": "QUICKSTART.md",
-      "usage": "GUIDE_UTILISATION.md",
-      "technical": "DOCUMENTATION_TECHNIQUE.md",
-      "extension": "GUIDE_EXTENSION.md",
-      "contributing": "CONTRIBUTING.md",
-      "deployment": "CHECKLIST_DEPLOIEMENT.md",
-      "faq": "FAQ.md",
-      "changelog": "CHANGELOG.md",
-      "testing": "TEST_VALIDATION.md"
+      "quickstart": "docs/QUICKSTART.md",
+      "usage": "docs/GUIDE_UTILISATION.md",
+      "technical": "docs/DOCUMENTATION_TECHNIQUE.md",
+      "extension": "docs/GUIDE_EXTENSION.md",
+      "contributing": "docs/CONTRIBUTING.md",
+      "deployment": "docs/CHECKLIST_DEPLOIEMENT.md",
+      "faq": "docs/FAQ.md",
+      "changelog": "docs/CHANGELOG.md",
+      "testing": "docs/TEST_VALIDATION.md"
     },
     "source": {
       "github": "https://github.com/Yahyabnms/DOTNET-BenmansourHassaniYahya-Project",

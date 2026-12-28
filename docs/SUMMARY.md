@@ -495,7 +495,7 @@ PharmaMgt v1.0.0 est **prêt pour production** avec:
 
 - [INDEX_DOCUMENTATION.md](INDEX_DOCUMENTATION.md) - Index complet
 - [QUICKSTART.md](QUICKSTART.md) - Démarrage rapide
-- [README.md](README.md) - Documentation principale
+- [README.md](../README.md) - Documentation principale
 - [DOCUMENTATION_TECHNIQUE.md](DOCUMENTATION_TECHNIQUE.md) - Techniques
 - [MANIFEST.json](MANIFEST.json) - Inventaire machine-lisible
 

@@ -7,7 +7,7 @@ Merci de contribuer à **PharmaMgt**! Ce guide explique comment contribuer au pr
 ## 📋 Avant de commencer
 
 Veuillez lire:
-1. [README.md](README.md) - Vue d'ensemble
+1. [README.md](../README.md) - Vue d'ensemble
 2. [DOCUMENTATION_TECHNIQUE.md](DOCUMENTATION_TECHNIQUE.md) - Architecture
 3. [GUIDE_EXTENSION.md](GUIDE_EXTENSION.md) - Patterns de code
 
